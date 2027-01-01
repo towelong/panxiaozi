@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "@/app/globals.css";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { StatusBarTheme } from "@/components/status-bar-theme";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#F3EDE0",
 };
 
 export const metadata: Metadata = {
@@ -22,7 +19,10 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "https://pan.xiaozi.cc/logo.webp", type: "image/webp" },
+      { url: "/favicon.ico" },
+    ],
     apple: "/icons/icon-192x192.png",
   },
   manifest: "/manifest.json",
@@ -63,9 +63,15 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        <meta name="msapplication-TileColor" content="#3B82F6" />
+        <meta name="msapplication-TileColor" content="#1B5FD6" />
         <meta name="msapplication-tap-highlight" content="no" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#F3EDE0" />
+
+        <link
+          rel="icon"
+          type="image/webp"
+          href="https://pan.xiaozi.cc/logo.webp"
+        />
 
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
         <link
@@ -126,7 +132,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={inter.className}>
+      <body>
         <ThemeProvider>
           <StatusBarTheme />
           {children}

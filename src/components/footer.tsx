@@ -1,155 +1,87 @@
 import Link from "next/link";
+import { Logo } from "./logo";
+
+const siteName = process.env.SITE_NAME || "盘小子";
+
+const exploreLinks = [
+  { label: "首页", href: "/" },
+  { label: "资源列表", href: "/resource" },
+  { label: "联系我们", href: "/contact" },
+];
+
+const diskLinks = [
+  { label: "夸克网盘", href: "https://pan.quark.cn" },
+  { label: "百度网盘", href: "https://pan.baidu.com" },
+  { label: "阿里云盘", href: "https://www.alipan.com" },
+  { label: "迅雷网盘", href: "https://pan.xunlei.com" },
+  { label: "UC网盘", href: "https://drive.uc.cn" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t py-12">
-      <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <h3 className="font-bold text-foreground">
-              {process.env.SITE_NAME}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {process.env.SITE_NAME}
-              致力于打造一站式网盘资源搜索平台。我们仅提供搜索服务，不存储、上传或分发任何网盘内容。所有资源均来自第三方网盘，请用户自行判断资源的真实性与安全性。本站秉承非营利原则运营，完全免费使用。如发现任何侵权内容，请发送邮件至
-              i@xiaozi.cc，我们将及时处理。
+    <footer className="px-footer">
+      <div className="px-wrap">
+        <div className="px-footer-grid">
+          <div className="px-footer-brand">
+            <Link href="/" className="px-brand" aria-label="盘小子 首页">
+              <Logo size={42} />
+              <span className="px-brand-txt">
+                <b>盘小子</b>
+                <small>PAN XIAO ZI</small>
+              </span>
+            </Link>
+            <div className="px-footer-tag">
+              把散落的资源，
+              <br />
+              编成能翻的目录。
+            </div>
+            <p>
+              {siteName}
+              是第三方网盘公开分享信息的聚合检索工具。不存储、上传或分发任何文件，请在访问前核对来源、更新时间与链接域名。
             </p>
           </div>
 
-          <div>
-            <h3 className="font-bold text-foreground mb-4">快速链接</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/"
-                  title="首页"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  首页
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/resource"
-                  title="资源列表"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  资源列表
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/contact"
-                  title="联系我们"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  联系我们
-                </Link>
-              </li>
-            </ul>
+          <div className="px-footer-col">
+            <h4>探索</h4>
+            {exploreLinks.map((item) => (
+              <Link key={item.href} href={item.href} title={item.label}>
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          <div>
-            <h3 className="font-bold text-foreground mb-4">热门网盘</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="https://pan.quark.cn"
-                  title="夸克网盘"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  夸克网盘
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://pan.baidu.com"
-                  title="百度网盘"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  百度网盘
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://www.alipan.com"
-                  title="阿里云盘"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  阿里云盘
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://pan.xunlei.com"
-                  title="迅雷网盘"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  迅雷网盘
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://drive.uc.cn"
-                  title="UC网盘"
-                  className="text-sm text-muted-foreground hover:text-blue-500"
-                >
-                  UC网盘
-                </Link>
-              </li>
-            </ul>
+          <div className="px-footer-col">
+            <h4>收录网盘</h4>
+            {diskLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                title={item.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
 
-          <div>
-            <h3 className="font-bold text-foreground mb-4">联系我们</h3>
-            <ul className="space-y-2">
-              <li className="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-muted-foreground mt-0.5"
-                >
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span className="text-sm text-muted-foreground">
-                  i@xiaozi.cc
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-muted-foreground mt-0.5"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span className="text-sm text-muted-foreground">全球</span>
-              </li>
-            </ul>
+          <div className="px-footer-col">
+            <h4>联系</h4>
+            <Link href="/contact" title="联系我们">
+              联系我们
+            </Link>
+            <a href="mailto:i@xiaozi.cc?subject=%E5%8F%8D%E9%A6%88%E5%A4%B1%E6%95%88%E5%86%85%E5%AE%B9">
+              反馈失效内容
+            </a>
+            <a href="mailto:i@xiaozi.cc">i@xiaozi.cc</a>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t">
-          <p className="text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} {process.env.SITE_NAME}. 保留所有权利.
-          </p>
+        <div className="px-footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {siteName}
+          </span>
+          <span>仅索引第三方公开分享 · 不存储任何文件</span>
         </div>
       </div>
     </footer>

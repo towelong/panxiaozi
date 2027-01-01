@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Monitor, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,38 +16,40 @@ export function ThemeToggle() {
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <button type="button" className="px-icon-btn" aria-label="切换主题">
+        <Moon className="h-[18px] w-[18px]" />
+      </button>
+    );
+  }
 
   const isDark = (theme === "system" ? resolvedTheme : theme) === "dark";
 
   const getThemeIcon = () => {
     if (theme === "system") {
-      return <Monitor className="h-5 w-5" />;
+      return <Monitor className="h-[18px] w-[18px]" />;
     }
-    return isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />;
-  };
-
-  const getThemeLabel = () => {
-    switch (theme) {
-      case "light":
-        return "浅色模式";
-      case "dark":
-        return "深色模式";
-      case "system":
-        return "跟随系统";
-      default:
-        return "跟随系统";
-    }
+    return isDark ? (
+      <Sun className="h-[18px] w-[18px]" />
+    ) : (
+      <Moon className="h-[18px] w-[18px]" />
+    );
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="切换主题">
+        <button
+          type="button"
+          className="px-icon-btn"
+          aria-label="切换主题"
+          title="切换主题"
+        >
           {getThemeIcon()}
-        </Button>
+        </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" className="px-menu w-40">
         <DropdownMenuItem
           onClick={() => setTheme("light")}
           className="flex items-center justify-between"

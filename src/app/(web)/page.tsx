@@ -1,3 +1,4 @@
+import { AboutSection, FaqSection } from "@/components/about-faq";
 import { Hero } from "@/components/hero";
 import { ResourceList } from "@/components/resource";
 
@@ -8,7 +9,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ResourceList />
+      <div className="px-wrap">
+        <ResourceList />
+        <AboutSection />
+        <FaqSection />
+      </div>
     </>
   );
 }

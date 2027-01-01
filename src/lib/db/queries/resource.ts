@@ -43,6 +43,21 @@ export async function getResourceCount(): Promise<number> {
   return 0;
 }
 
+// 按分类统计收录数量，用于首页目录索引与分类页签
+export async function getResourceCountByCategory(): Promise<
+  Record<string, number>
+> {
+  const rows = await db
+    .select({ key: resource.categoryKey, value: count() })
+    .from(resource)
+    .groupBy(resource.categoryKey);
+  const counts: Record<string, number> = {};
+  for (const row of rows) {
+    counts[row.key] = Number(row.value);
+  }
+  return counts;
+}
+
 export async function getResourcePageList(
   page = 1,
   pageSize = 10,

@@ -18,6 +18,15 @@ export const formatDate = (date: Date) => {
   });
 };
 
+/** 紧凑日期：2026-12-26，用于目录行与卡片元信息 */
+export const formatDateShort = (date: Date | null | undefined) => {
+  if (!date) return "";
+  const year = date.getFullYear();
+  const month = `${date.getMonth() + 1}`.padStart(2, "0");
+  const day = `${date.getDate()}`.padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 // 文本超过省略
 export const ellipsisText = (text: string, maxLength = 10) => {
   if (text.length <= maxLength) {
