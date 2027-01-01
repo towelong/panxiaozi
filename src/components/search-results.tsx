@@ -7,6 +7,7 @@ import { ResourceCover, SourceStamp } from "./resource-cover";
 
 interface SearchResultsProps {
   list: Resource[];
+  offset?: number;
   categories: Category[];
   query?: string;
   categoryName?: string;
@@ -42,6 +43,7 @@ export default function SearchResults({
   list,
   categories,
   query = "",
+  offset = 0,
   suggestions = [],
   categoryName,
 }: SearchResultsProps) {
@@ -87,7 +89,7 @@ export default function SearchResults({
             className="px-result"
           >
             <span className="px-r-no">
-              {String(index + 1).padStart(2, "0")}
+              {String(offset + index + 1).padStart(2, "0")}
             </span>
             <ResourceCover
               title={result.title}

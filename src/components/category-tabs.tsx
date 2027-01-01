@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ActiveNav } from "./active-nav";
 import type { Category } from "@/lib/db/schema";
 
 const order: string[] = [
@@ -40,7 +41,7 @@ export function CategoryTabs({
   const items = [{ key: "all", name: "全部" }, ...catalogOrder(categories)];
 
   return (
-    <nav className="px-cat-tabs" aria-label="资源分类">
+    <ActiveNav className="px-cat-tabs" label="资源分类" activeKey={activeKey}>
       {items.map((item) => {
         const params = new URLSearchParams();
         if (sort === "date") params.set("sort", sort);
@@ -62,6 +63,6 @@ export function CategoryTabs({
           </Link>
         );
       })}
-    </nav>
+    </ActiveNav>
   );
 }

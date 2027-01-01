@@ -281,7 +281,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -3px;
+  bottom: 0;
   height: 2px;
   background: var(--px-ink);
 }
@@ -1030,7 +1030,7 @@ html.dark .px-ic-sun {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--px-ink);
 }

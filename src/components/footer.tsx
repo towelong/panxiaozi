@@ -23,13 +23,13 @@ export function Footer() {
       <div className="px-wrap">
         <div className="px-footer-grid">
           <div className="px-footer-brand">
-            <Link href="/" className="px-brand" aria-label="盘小子 首页">
+            <a href="/" className="px-brand" aria-label="盘小子 首页">
               <Logo size={42} />
               <span className="px-brand-txt">
                 <b>盘小子</b>
                 <small>PAN XIAO ZI</small>
               </span>
-            </Link>
+            </a>
             <div className="px-footer-tag">
               把散落的资源，
               <br />
@@ -43,9 +43,9 @@ export function Footer() {
           <div className="px-footer-col">
             <h4>探索</h4>
             {exploreLinks.map((item) => (
-              <Link key={item.href} href={item.href} title={item.label}>
+              <a key={item.href} href={item.href} title={item.label}>
                 {item.label}
-              </Link>
+              </a>
             ))}
           </div>
 

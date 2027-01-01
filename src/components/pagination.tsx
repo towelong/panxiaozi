@@ -1,16 +1,18 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-
+import { resourceHref, type resourceFilters } from "@/lib/resource-filters";
 import { useSafeSearchParams } from "@/hooks/use-safe-search-params";
 
 interface PaginationProps {
+  filters?: ReturnType<typeof resourceFilters>;
   currentPage: number;
   totalPages: number;
   onPageChange?: (page: number) => void;
 }
 
 export default function Pagination({
+  filters,
   currentPage,
   totalPages,
   onPageChange,
@@ -20,13 +22,10 @@ export default function Pagination({
   const router = useRouter();
   // 为每个页码创建正确的 URL 参数
   const createPageUrl = (pageNum: number) => {
+    if (filters) return resourceHref(filters, pageNum);
     const params = new URLSearchParams();
 
-    if (searchParams) {
-      searchParams.forEach((value, key) => {
-        params.append(key, value);
-      });
-    }
+    searchParams.forEach((value, key) => params.append(key, value));
 
     params.set("page", pageNum.toString());
 
@@ -81,6 +80,8 @@ export default function Pagination({
       key={pageNum}
       href={createPageUrl(pageNum)}
       onClick={(event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+          return;
         event.preventDefault();
         handlePageChange(pageNum);
       }}
@@ -94,8 +95,10 @@ export default function Pagination({
   return (
     <nav className="px-pager" aria-label="分页">
       <a
-        href={isFirst ? "#" : createPageUrl(currentPage - 1)}
+        href={isFirst ? undefined : createPageUrl(currentPage - 1)}
         onClick={(event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
           if (isFirst) {
             event.preventDefault();
             return;
@@ -120,8 +123,10 @@ export default function Pagination({
         pageLink(totalPages)}
 
       <a
-        href={isLast ? "#" : createPageUrl(currentPage + 1)}
+        href={isLast ? undefined : createPageUrl(currentPage + 1)}
         onClick={(event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
           if (isLast) {
             event.preventDefault();
             return;

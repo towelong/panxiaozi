@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ActiveNav } from "./active-nav";
 
 const navItems = [
   { label: "首页", href: "/" },
@@ -12,14 +14,38 @@ const navItems = [
   { label: "联系我们", href: "/contact" },
 ];
 
+function subscribe(notify: () => void) {
+  window.addEventListener("hashchange", notify);
+  window.addEventListener("popstate", notify);
+  window.addEventListener("pageshow", notify);
+  return () => {
+    window.removeEventListener("hashchange", notify);
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener("pageshow", notify);
+  };
+}
+
 export function Header() {
   const pathname = usePathname();
+  const hash = useSyncExternalStore(
+    subscribe,
+    () => window.location.hash,
+    () => "",
+  );
+  const activeHref =
+    pathname === "/" && hash === "#guide"
+      ? "/#guide"
+      : pathname.startsWith("/resource/")
+        ? "/resource"
+        : pathname;
+  // 同页锚点由浏览器处理；Next 的 pushState 不会触发 hashchange。
+  const Home = pathname === "/" && hash ? "a" : Link;
 
   return (
     <header className="px-header">
       <div className="px-wrap px-header-inner">
         <div className="px-header-left">
-          <Link
+          <Home
             href="/"
             title="盘小子"
             className="px-brand"
@@ -30,24 +56,31 @@ export function Header() {
               <b>盘小子</b>
               <small>PAN XIAO ZI</small>
             </span>
-          </Link>
-          <nav className="px-nav" aria-label="主导航">
+          </Home>
+          <ActiveNav className="px-nav" label="主导航" activeKey={activeHref}>
             {navItems.map((item) => {
-              const isActive =
-                item.href === "/" ? pathname === "/" : pathname === item.href;
-
+              const isActive = item.href === activeHref;
+              const NavLink =
+                item.href === "/" ? Home : item.href.includes("#") ? "a" : Link;
               return (
-                <Link
+                <NavLink
                   key={item.href}
                   href={item.href}
                   title={item.label}
                   className={isActive ? "px-active" : undefined}
+                  aria-current={
+                    isActive
+                      ? item.href.includes("#")
+                        ? "location"
+                        : "page"
+                      : undefined
+                  }
                 >
                   {item.label}
-                </Link>
+                </NavLink>
               );
             })}
-          </nav>
+          </ActiveNav>
         </div>
         <ThemeToggle />
       </div>

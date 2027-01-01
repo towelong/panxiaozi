@@ -1,3 +1,9 @@
+import { redirect } from "next/navigation";
+import {
+  resourceFilters,
+  resourceHref,
+  type ResourceParams,
+} from "@/lib/resource-filters";
 import { SortSelect } from "@/components/search-form";
 import SearchResults from "@/components/search-results";
 import Pagination from "@/components/pagination";
@@ -10,10 +16,9 @@ import { getCategoryList } from "@/lib/db/queries/category";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ q: string; category: string }>;
+  searchParams: Promise<ResourceParams>;
 }): Promise<Metadata> {
-  const query = (await searchParams).q;
-  const category = (await searchParams).category;
+  const { query, category } = resourceFilters(await searchParams);
 
   if (query) {
     return {
@@ -42,32 +47,34 @@ export async function generateMetadata({
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    q: string;
-    page: string;
-    category: string;
-    sort?: string;
-  }>;
+  searchParams: Promise<ResourceParams>;
 }) {
-  const param = await searchParams;
-  const query = param.q || "";
-  const category = param.category || "";
-  const page = Math.max(1, Number.parseInt(param.page, 10) || 1);
-  const sort =
-    param.sort === "date"
-      ? "date"
-      : param.sort === "hot" && !query && !category
-        ? "hot"
-        : "relevance";
+  const params = await searchParams;
+  const filters = resourceFilters(params);
+  const { query, category, page, sort } = filters;
   const pageSize = 10;
-
+  if (
+    [params.q, params.category, params.page, params.sort].some(Array.isArray) ||
+    (params.page !== undefined && params.page !== String(page)) ||
+    params.category === "all"
+  ) {
+    redirect(resourceHref(filters, page));
+  }
+  const categoriesPromise = getCategoryList();
+  if (
+    category &&
+    !(await categoriesPromise).some((item) => item.key === category)
+  ) {
+    redirect(resourceHref({ ...filters, category: "" }, 1));
+  }
   const [data, categories, hotResources] = await Promise.all([
     getResourcePageList(page, pageSize, query, category, sort),
-    getCategoryList(),
+    categoriesPromise,
     getHotResource(),
   ]);
-
   const totalPages = Math.ceil(data.total / pageSize);
+  if (page > Math.max(1, totalPages))
+    redirect(resourceHref(filters, totalPages));
   const activeCategory = categories.find((item) => item.key === category);
   const totalText = Number(data.total).toLocaleString("en-US");
   const isFiltered = Boolean(query || activeCategory);
@@ -118,13 +125,18 @@ export default async function SearchPage({
       <SearchResults
         categoryName={activeCategory?.name}
         list={data.list}
+        offset={(page - 1) * pageSize}
         categories={categories}
         query={query}
         suggestions={hotResources.slice(0, 4)}
       />
 
       {totalPages > 1 && (
-        <Pagination currentPage={page} totalPages={totalPages} />
+        <Pagination
+          filters={filters}
+          currentPage={page}
+          totalPages={totalPages}
+        />
       )}
     </div>
   );

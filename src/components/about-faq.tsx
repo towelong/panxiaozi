@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ChevronDown, Clock, Globe, ShieldCheck } from "lucide-react";
 
 const principles = [
@@ -57,9 +56,9 @@ export function AboutSection() {
         <span className="px-sec-no">03</span>
         <h2 id="aboutTitle">关于盘小子</h2>
         <p className="px-sec-desc">一个只做索引的网盘搜索工具</p>
-        <Link className="px-more" href="/#guide">
+        <a className="px-more" href="/#guide">
           收录与处理原则<i>→</i>
-        </Link>
+        </a>
       </div>
       <div className="px-about">
         {principles.map((item) => {

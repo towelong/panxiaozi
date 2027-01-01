@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useSafeSearchParams } from "@/hooks/use-safe-search-params";
 
 interface SearchFormProps {
   initialQuery?: string;
@@ -16,22 +15,10 @@ export default function SearchForm({
   variant = "hero",
 }: SearchFormProps) {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [mounted, setMounted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  let pathname = usePathname();
-  const searchParams = useSafeSearchParams();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // URL 参数变化时同步输入框
-  useEffect(() => {
-    if (mounted) {
-      setSearchQuery(searchParams.get("q") || "");
-    }
-  }, [searchParams, mounted]);
+  const pathname = usePathname();
+  const isCompact = variant === "compact";
 
   // 服务端传入的初始值变化时同步
   useEffect(() => {
@@ -52,7 +39,7 @@ export default function SearchForm({
   }, []);
 
   const handleSearch = () => {
-    const params = new URLSearchParams(mounted ? searchParams.toString() : "");
+    const params = new URLSearchParams(isCompact ? window.location.search : "");
     const keyword = searchQuery.trim();
 
     if (keyword) {
@@ -63,23 +50,18 @@ export default function SearchForm({
 
     // 重新搜索时回到第一页
     params.delete("page");
-    params.delete("category");
     if (params.get("sort") === "hot") params.delete("sort");
 
-    if (path !== "") {
-      pathname = path;
-    }
+    const target = path || pathname;
 
     const queryString = params.toString();
-    router.push(queryString ? `${pathname}?${queryString}` : pathname);
+    router.push(queryString ? `${target}?${queryString}` : target);
   };
-
-  const isCompact = variant === "compact";
 
   return (
     <form
       className={isCompact ? "px-searchbar px-searchbar--sm" : "px-searchbar"}
-      role="search"
+      aria-label="资源搜索"
       onSubmit={(event) => {
         event.preventDefault();
         handleSearch();
@@ -115,7 +97,7 @@ export default function SearchForm({
           const value = event.target.value;
           setSearchQuery(value);
           if (!value && isCompact && initialQuery) {
-            const params = new URLSearchParams(searchParams.toString());
+            const params = new URLSearchParams(window.location.search);
             params.delete("q");
             params.delete("page");
             router.replace(params.size ? `${pathname}?${params}` : pathname);
@@ -132,14 +114,14 @@ export default function SearchForm({
 
 export function SortSelect({ value }: { value: "relevance" | "date" }) {
   const router = useRouter();
-  const params = useSafeSearchParams();
+
   return (
     <label className="px-sort">
       <select
         aria-label="排序方式"
         value={value}
         onChange={(event) => {
-          const next = new URLSearchParams(params.toString());
+          const next = new URLSearchParams(window.location.search);
           next.set("sort", event.target.value);
           next.delete("page");
           router.push(`/resource?${next}`);

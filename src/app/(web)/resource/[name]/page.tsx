@@ -222,7 +222,11 @@ export default async function ResourcePage({
               </h2>
               <Link
                 className="px-more"
-                href={`/resource?q=${encodeURIComponent(resource.title)}`}
+                href={
+                  category
+                    ? `/resource?category=${encodeURIComponent(category.key)}`
+                    : "/resource"
+                }
               >
                 更多<i>→</i>
               </Link>
