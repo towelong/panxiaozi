@@ -56,8 +56,8 @@ export function AboutSection() {
         <span className="px-sec-no">03</span>
         <h2 id="aboutTitle">关于盘小子</h2>
         <p className="px-sec-desc">一个只做索引的网盘搜索工具</p>
-        <a className="px-more" href="/#guide">
-          收录与处理原则<i>→</i>
+        <a className="px-more" href="/guide">
+          查看搜索指南<i>→</i>
         </a>
       </div>
       <div className="px-about">
@@ -81,11 +81,9 @@ export function AboutSection() {
 
 export function FaqSection() {
   return (
-    <section className="px-section" id="guide" aria-labelledby="faqTitle">
+    <section className="px-section" id="faq" aria-labelledby="faqTitle">
       <div className="px-sec-head">
-        {/* 04 是首页板块序号；从「搜索指南」入口进入时改用不带顺序的标记 */}
-        <span className="px-sec-no px-sec-no-order">04</span>
-        <span className="px-sec-no px-sec-no-guide">FAQ</span>
+        <span className="px-sec-no">04</span>
         <h2 id="faqTitle">问与答</h2>
         <p className="px-sec-desc">搜不到、链接失效，多半能在这里找到答案</p>
       </div>

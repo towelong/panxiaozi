@@ -6,7 +6,7 @@ const siteName = process.env.SITE_NAME || "盘小子";
 const exploreLinks = [
   { label: "首页", href: "/" },
   { label: "资源列表", href: "/resource" },
-  { label: "搜索指南", href: "/#guide" },
+  { label: "搜索指南", href: "/guide" },
   { label: "关于与收录说明", href: "/#about" },
 ];
 

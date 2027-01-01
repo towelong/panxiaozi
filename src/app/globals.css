@@ -616,16 +616,6 @@ html.dark .px-ic-sun {
   color: var(--px-accent);
   flex: none;
 }
-/* 「搜索指南」入口复用首页问答区，此时不应出现主页板块序号。 */
-.px-sec-no-guide {
-  display: none;
-}
-#guide:target .px-sec-no-order {
-  display: none;
-}
-#guide:target .px-sec-no-guide {
-  display: inline;
-}
 .px-sec-head h2 {
   font-family: var(--px-serif);
   font-weight: 900;
@@ -1948,5 +1938,205 @@ html.dark .px-ic-sun {
   }
   .px-contact-card {
     max-width: 350px;
+  }
+}
+
+/* ============ Guide view ============ */
+.px-subpage section[id] {
+  scroll-margin-top: 86px;
+}
+.px-guide-lead {
+  max-width: 46em;
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--px-ink-2);
+}
+.px-guide-toc {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--px-line);
+  border-radius: var(--px-r);
+  background: var(--px-sheet);
+  font-size: 13.5px;
+}
+.px-guide-toc > span {
+  font-family: var(--px-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--px-ink-3);
+}
+.px-guide-toc a {
+  color: var(--px-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.px-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.px-step {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--px-line);
+  border-left: 3px solid var(--px-accent);
+  border-radius: var(--px-r);
+  background: var(--px-sheet);
+}
+.px-step-no {
+  font-family: var(--px-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--px-accent);
+  font-variant-numeric: tabular-nums;
+}
+.px-step-body h3 {
+  font-family: var(--px-serif);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .02em;
+}
+.px-step-body p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--px-ink-2);
+}
+.px-step-eg {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: var(--px-r);
+  background: var(--px-paper-2);
+  font-size: 13.5px;
+}
+.px-step-eg b {
+  flex: none;
+  margin-right: 10px;
+  font-family: var(--px-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--px-accent);
+}
+.px-guide-rows {
+  border-top: 1px solid var(--px-ink);
+}
+.px-guide-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--px-line);
+}
+.px-guide-row b {
+  font-size: 15.5px;
+}
+.px-guide-row span {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--px-ink-2);
+}
+.px-guide-row code {
+  padding: 4px 9px;
+  border-radius: var(--px-r);
+  background: var(--px-blue-tint);
+  font-family: var(--px-mono);
+  font-size: 12px;
+  color: var(--px-blue);
+  white-space: nowrap;
+}
+.px-guide-text {
+  max-width: 46em;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--px-ink-2);
+}
+.px-guide-checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--px-ink);
+  counter-reset: px-check;
+}
+.px-guide-checks li {
+  counter-increment: px-check;
+  display: flex;
+  gap: 14px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--px-line);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--px-ink-2);
+}
+.px-guide-checks li::before {
+  content: counter(px-check, decimal-leading-zero);
+  flex: none;
+  padding-top: 5px;
+  font-family: var(--px-mono);
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--px-accent);
+}
+.px-guide-note {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border-left: 3px solid var(--px-blue);
+  border-radius: var(--px-r);
+  background: var(--px-blue-tint);
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--px-ink-2);
+}
+.px-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 20px;
+  font-size: 14.5px;
+}
+.px-guide-actions a {
+  color: var(--px-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .px-subpage section[id] {
+    scroll-margin-top: 78px;
+  }
+  .px-guide-toc {
+    padding: 12px 14px;
+    gap: 8px 16px;
+  }
+  .px-step {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+  .px-step-no {
+    font-size: 16px;
+  }
+  .px-guide-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .px-guide-row code {
+    width: fit-content;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
