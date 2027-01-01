@@ -1,11 +1,16 @@
 "use client";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
-import { Logo } from "./logo";
-import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  type MouseEvent,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ActiveNav } from "./active-nav";
+import { Logo } from "./logo";
 
 const navItems = [
   { label: "首页", href: "/" },
@@ -13,6 +18,27 @@ const navItems = [
   { label: "搜索指南", href: "/#guide" },
   { label: "联系我们", href: "/contact" },
 ];
+
+// 重复点击当前入口时也要定位，不能让旧的滚动位置看起来像另一个页面。
+function revisit(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const link = event.currentTarget;
+  if (link.href !== window.location.href) return;
+  event.preventDefault();
+  if (link.hash === "#guide") {
+    document.getElementById("guide")?.scrollIntoView({ block: "start" });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
+}
 
 function subscribe(notify: () => void) {
   window.addEventListener("hashchange", notify);
@@ -32,8 +58,44 @@ export function Header() {
     () => window.location.hash,
     () => "",
   );
+  const isGuide = pathname === "/" && hash === "#guide";
+  const [guideInView, setGuideInView] = useState(true);
+  useEffect(() => {
+    if (!isGuide) {
+      setGuideInView(true);
+      return;
+    }
+    // 首页异步渲染时，地址中的锚点可能早于问答区到达。
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setGuideInView(entry.isIntersecting);
+      },
+      { rootMargin: "-68px 0px -10% 0px" },
+    );
+    function observeGuide() {
+      const guide = document.getElementById("guide");
+      if (!guide) return false;
+      if (
+        guide.getBoundingClientRect().top >= window.innerHeight &&
+        window.scrollY === 0
+      ) {
+        guide.scrollIntoView({ block: "start" });
+      }
+      observer.observe(guide);
+      return true;
+    }
+    const pending = new MutationObserver(() => {
+      if (observeGuide()) pending.disconnect();
+    });
+    if (!observeGuide())
+      pending.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      pending.disconnect();
+      observer.disconnect();
+    };
+  }, [isGuide]);
   const activeHref =
-    pathname === "/" && hash === "#guide"
+    isGuide && guideInView
       ? "/#guide"
       : pathname.startsWith("/resource/")
         ? "/resource"
@@ -47,6 +109,7 @@ export function Header() {
         <div className="px-header-left">
           <Home
             href="/"
+            onClick={revisit}
             title="盘小子"
             className="px-brand"
             aria-label="盘小子 首页"
@@ -66,6 +129,7 @@ export function Header() {
                 <NavLink
                   key={item.href}
                   href={item.href}
+                  onClick={revisit}
                   title={item.label}
                   className={isActive ? "px-active" : undefined}
                   aria-current={

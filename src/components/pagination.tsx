@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
-import { resourceHref, type resourceFilters } from "@/lib/resource-filters";
 import { useSafeSearchParams } from "@/hooks/use-safe-search-params";
+import { type resourceFilters, resourceHref } from "@/lib/resource-filters";
+import { usePathname, useRouter } from "next/navigation";
 
 interface PaginationProps {
   filters?: ReturnType<typeof resourceFilters>;
@@ -75,22 +75,31 @@ export default function Pagination({
   const isFirst = currentPage <= 1;
   const isLast = currentPage >= totalPages;
 
-  const pageLink = (pageNum: number, label?: string) => (
-    <a
-      key={pageNum}
-      href={createPageUrl(pageNum)}
-      onClick={(event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-        handlePageChange(pageNum);
-      }}
-      aria-current={pageNum === currentPage ? "page" : undefined}
-      className={pageNum === currentPage ? "px-current" : undefined}
-    >
-      {label ?? pageNum}
-    </a>
-  );
+  const pageLink = (pageNum: number) =>
+    pageNum === currentPage ? (
+      <span
+        key={pageNum}
+        className="px-current"
+        aria-current="page"
+        aria-label={`当前第 ${pageNum} 页`}
+      >
+        {pageNum}
+      </span>
+    ) : (
+      <a
+        key={pageNum}
+        href={createPageUrl(pageNum)}
+        onClick={(event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          handlePageChange(pageNum);
+        }}
+        aria-label={`前往第 ${pageNum} 页`}
+      >
+        {pageNum}
+      </a>
+    );
 
   return (
     <nav className="px-pager" aria-label="分页">
