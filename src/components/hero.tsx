@@ -1,6 +1,6 @@
 import Link from "next/link";
-import SearchForm from "./search-form";
 import { LOGO_SRC } from "./logo";
+import SearchForm from "./search-form";
 
 import { getHotResource, getResourceCount } from "@/lib/db/queries/resource";
 
@@ -11,7 +11,8 @@ export async function Hero() {
   ]);
 
   const siteName = process.env.SITE_NAME || "盘小子";
-  const visibleHot = hotResources.slice(0, 8);
+  // 上游 getHotResource 最多返回 10 条，这里完整展示。
+  const visibleHot = hotResources.slice(0, 10);
 
   const formattedCount = Number(count).toLocaleString("en-US");
 

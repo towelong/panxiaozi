@@ -83,7 +83,9 @@ export function FaqSection() {
   return (
     <section className="px-section" id="guide" aria-labelledby="faqTitle">
       <div className="px-sec-head">
-        <span className="px-sec-no">04</span>
+        {/* 04 是首页板块序号；从「搜索指南」入口进入时改用不带顺序的标记 */}
+        <span className="px-sec-no px-sec-no-order">04</span>
+        <span className="px-sec-no px-sec-no-guide">FAQ</span>
         <h2 id="faqTitle">问与答</h2>
         <p className="px-sec-desc">搜不到、链接失效，多半能在这里找到答案</p>
       </div>

@@ -616,6 +616,16 @@ html.dark .px-ic-sun {
   color: var(--px-accent);
   flex: none;
 }
+/* 「搜索指南」入口复用首页问答区，此时不应出现主页板块序号。 */
+.px-sec-no-guide {
+  display: none;
+}
+#guide:target .px-sec-no-order {
+  display: none;
+}
+#guide:target .px-sec-no-guide {
+  display: inline;
+}
 .px-sec-head h2 {
   font-family: var(--px-serif);
   font-weight: 900;
