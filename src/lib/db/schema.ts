@@ -1,13 +1,13 @@
 import { sql } from "drizzle-orm";
 import {
-  mysqlTable,
-  varchar,
-  int,
   datetime,
   index,
+  int,
+  mysqlTable,
+  text,
   tinyint,
   unique,
-  text,
+  varchar,
 } from "drizzle-orm/mysql-core";
 
 // 分类表定义

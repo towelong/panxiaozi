@@ -1,13 +1,5 @@
 "use client";
 
-import type * as React from "react";
-import {
-  BarChartIcon,
-  FolderIcon,
-  LayoutDashboardIcon,
-  ListIcon,
-  UsersIcon,
-} from "lucide-react";
 import { NavMain } from "@/components/nav-main";
 import { NavUser } from "@/components/nav-user";
 import {
@@ -19,6 +11,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import {
+  BarChartIcon,
+  FolderIcon,
+  LayoutDashboardIcon,
+  ListIcon,
+  UsersIcon,
+} from "lucide-react";
+import type * as React from "react";
 import { Logo } from "./logo";
 
 const data = {

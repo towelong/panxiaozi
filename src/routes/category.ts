@@ -1,6 +1,3 @@
-import { z } from "zod";
-import { zValidator } from "@hono/zod-validator";
-import { Hono } from "hono";
 import {
   deleteCategory,
   getCategoryList,
@@ -9,6 +6,9 @@ import {
 } from "@/lib/db/queries/category";
 import { deleteResource } from "@/lib/db/queries/resource";
 import { authMiddleware } from "@/middleware/auth";
+import { zValidator } from "@hono/zod-validator";
+import { Hono } from "hono";
+import { z } from "zod";
 
 const querySchema = z.object({
   page: z.coerce.number().optional().default(1),

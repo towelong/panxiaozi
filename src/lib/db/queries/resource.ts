@@ -1,21 +1,40 @@
-import { and, count, desc, eq, like, or } from "drizzle-orm";
+import type { PageResult } from "@/types";
+import { and, count, desc, eq, inArray, like, or } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db } from "../index";
 import {
   type Resource,
-  resource,
   type ResourceDisk,
+  resource,
   resourceDisk,
 } from "../schema";
-import type { PageResult } from "@/types";
 
-// 获取首页资源信息
+// 每周刷新排行，只缓存 ID；展示时重新检查首页许可并读取最新标题和日期。
+const weeklyIds = unstable_cache(
+  async () => {
+    const rows = await db
+      .select({ id: resource.id })
+      .from(resource)
+      .where(eq(resource.isShowHome, 1))
+      .orderBy(
+        desc(resource.hotNum),
+        desc(resource.updatedAt),
+        desc(resource.id),
+      )
+      .limit(30);
+    return rows.map((row) => row.id);
+  },
+  ["weekly-visible-ids"],
+  { revalidate: 604800 },
+);
 export async function getHomeResource(): Promise<Resource[]> {
-  return await db
+  const ids = await weeklyIds();
+  if (!ids.length) return [];
+  const rows = await db
     .select()
     .from(resource)
-    .where(eq(resource.isShowHome, 1))
-    .orderBy(desc(resource.id));
+    .where(and(eq(resource.isShowHome, 1), inArray(resource.id, ids)));
+  return rows.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
 
 export async function getAllResource(): Promise<Resource[]> {
@@ -43,36 +62,63 @@ export async function getResourceCount(): Promise<number> {
   return 0;
 }
 
+// 按分类统计收录数量，用于首页目录索引与分类页签
+export async function getResourceCountByCategory(): Promise<
+  Record<string, number>
+> {
+  const rows = await db
+    .select({ key: resource.categoryKey, value: count() })
+    .from(resource)
+    .groupBy(resource.categoryKey);
+  const counts: Record<string, number> = {};
+  for (const row of rows) {
+    counts[row.key] = Number(row.value);
+  }
+  return counts;
+}
+
 export async function getResourcePageList(
   page = 1,
   pageSize = 10,
   query = "",
   category = "",
+  sort?: "date" | "relevance" | "hot",
 ): Promise<PageResult<Resource>> {
-  const list = await db
-    .select()
-    .from(resource)
-    .where(
-      and(
-        query !== "" ? like(resource.title, `%${query}%`) : undefined,
-        category !== "" ? eq(resource.categoryKey, category) : undefined,
-      ),
-    )
-    .orderBy(desc(resource.updatedAt), desc(resource.id))
-    .limit(pageSize)
-    .offset((page - 1) * pageSize);
-
-  const [totalResult] = await db
-    .select({ value: count() })
-    .from(resource)
-    .where(
-      and(
-        query !== "" ? like(resource.title, `%${query}%`) : undefined,
-        category !== "" ? eq(resource.categoryKey, category) : undefined,
-      ),
-    );
-  const total = totalResult.value
-  return { list, total };
+  if (sort === "hot" && !category && !query) {
+    const top = await getHomeResource();
+    return {
+      list: top.slice((page - 1) * pageSize, page * pageSize),
+      total: top.length,
+    };
+  }
+  const titleMatch = like(resource.title, `%${query}%`);
+  const where = and(
+    query
+      ? sort
+        ? or(titleMatch, like(resource.desc, `%${query}%`))
+        : titleMatch
+      : undefined,
+    category ? eq(resource.categoryKey, category) : undefined,
+  );
+  // 后台不传 sort，继续按标题搜索、按更新时间排序。
+  const ranking =
+    sort === "relevance"
+      ? [
+          ...(query ? [desc(eq(resource.title, query)), desc(titleMatch)] : []),
+          desc(resource.hotNum),
+        ]
+      : [];
+  const [list, [total]] = await Promise.all([
+    db
+      .select()
+      .from(resource)
+      .where(where)
+      .orderBy(...ranking, desc(resource.updatedAt), desc(resource.id))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+    db.select({ value: count() }).from(resource).where(where),
+  ]);
+  return { list, total: total.value };
 }
 
 // 获取热门资源的核心逻辑

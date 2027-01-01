@@ -1,8 +1,8 @@
-import { Context, Next } from "hono";
-import { jwtVerify } from "jose";
-import { getCookie } from "hono/cookie";
-import { getCurrentUser, UserSession } from "@/lib/auth";
+import { type UserSession, getCurrentUser } from "@/lib/auth";
 import { findUserById } from "@/lib/db/queries/user";
+import type { Context, Next } from "hono";
+import { getCookie } from "hono/cookie";
+import { jwtVerify } from "jose";
 
 // 定义鉴权中间件
 export const authMiddleware = async (c: Context, next: Next) => {

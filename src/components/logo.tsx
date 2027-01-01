@@ -1,4 +1,5 @@
-import Image from "next/image";
+/** 站点形象图标：由 pan.xiaozi.cc 同域提供，线上即同源静态资源 */
+export const LOGO_SRC = "/logo.webp";
 
 interface LogoProps {
   className?: string;
@@ -7,17 +8,12 @@ interface LogoProps {
 
 export function Logo({ className, size = 32 }: LogoProps) {
   return (
-    <div
-      className={`relative ${className}`}
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src="/logos/logo.svg"
-        alt="盘小子Logo"
-        width={size}
-        height={size}
-        className="object-contain"
-      />
-    </div>
+    <img
+      src={LOGO_SRC}
+      alt="盘小子 Logo"
+      width={size}
+      height={size}
+      className={`object-contain ${className ?? ""}`}
+    />
   );
 }

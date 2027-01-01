@@ -19,7 +19,7 @@
 ## 界面预览
 
 <p align="center">
-  <img src="./screenshot/home.png" width="100%" alt="盘小子首页：搜索框、分类导航、资源卡片">
+  <img src="./screenshot/home.png" width="100%" style="border-radius: 16px;" alt="盘小子首页：搜索框、本周热搜与本周热门资源">
 </p>
 
 ## 主要特性
@@ -112,9 +112,9 @@ pnpm dev
 
 项目可部署在任何支持 Node.js 的平台上：
 
-|           Deploy with Vercel           |            Deploy with Zeabur            |           Deploy with Netlify           |
+|           Deploy with Vercel           |           Deploy to Cloudflare           |           Deploy with Netlify           |
 | :------------------------------------: | :--------------------------------------: | :-------------------------------------: |
-| [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/towelong/panxiaozi) | [![Deploy with Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/referral?referralCode=towelong&utm_source=towelong&utm_campaign=oss) | [![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/towelong/panxiaozi) |
+| [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/towelong/panxiaozi) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/towelong/panxiaozi) | [![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/towelong/panxiaozi) |
 
 ## 技能
 
@@ -132,7 +132,7 @@ openclaw skills install @talefou/pan-xiaozi-search
 
 ## 赞助
 
-[![Powered by DartNode](https://dartnode.com/branding/DN-Open-Source-sm.png)](https://dartnode.com "Powered by DartNode - Free VPS for Open Source")
+[![Powered by DartNode](./public/branding/DN-Open-Source-sm.png)](https://dartnode.com "Powered by DartNode - Free VPS for Open Source")
 
 ## 许可证
 

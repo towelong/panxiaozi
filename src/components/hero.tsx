@@ -1,59 +1,84 @@
-import { Logo } from "./logo";
-import { Card, CardContent } from "./ui/card";
 import Link from "next/link";
+import { LOGO_SRC } from "./logo";
 import SearchForm from "./search-form";
+
 import { getHotResource, getResourceCount } from "@/lib/db/queries/resource";
 
 export async function Hero() {
-  const hotResources = await getHotResource();
-  const count = await getResourceCount();
+  const [hotResources, count] = await Promise.all([
+    getHotResource(),
+    getResourceCount(),
+  ]);
+
+  const siteName = process.env.SITE_NAME || "盘小子";
+  // 上游 getHotResource 最多返回 10 条，这里完整展示。
+  const visibleHot = hotResources.slice(0, 10);
+
+  const formattedCount = Number(count).toLocaleString("en-US");
+
   return (
-    <div className="py-12 bg-blue-50 dark:bg-blue-900/10">
-      <div className="container grid grid-cols-1 md:grid-cols-1 gap-8 items-center flex-col">
-        <div className="space-y-6">
-          <div className="flex items-center gap-2 justify-center">
-            <Logo size={28} />
-            <h1 className="text-2xl font-bold text-blue-500">
-              {process.env.SITE_NAME}
-            </h1>
-            <span className="text-gray-700 dark:text-muted-foreground">
-              已收录
-            </span>
-            <span className="text-blue-500 font-bold">{count}</span>
-            <span className="text-gray-700 dark:text-muted-foreground">
-              个高质量资源
-            </span>
+    <div className="px-hero-grid">
+      <div className="px-hero">
+        <div className="px-kicker">
+          网盘资源索引 · 已收录 {formattedCount} 条
+        </div>
+        <h1>
+          搜一下，
+          <br />
+          翻到<em>那一页</em>。
+        </h1>
+        <p className="px-hero-sub">
+          {siteName}
+          把夸克、百度、阿里云盘和迅雷里公开分享的资源，编成一本随时能翻的目录。搜标题、看简介、核对来源，再决定打开哪一条。
+        </p>
+
+        <SearchForm path="/resource" />
+
+        {visibleHot.length > 0 && (
+          <div className="px-hot">
+            <span className="px-hot-k">本周热搜</span>
+            {visibleHot.map((item, index) => (
+              <Link
+                key={item}
+                href={`/resource?q=${encodeURIComponent(item)}`}
+                title={item}
+              >
+                <i>{String(index + 1).padStart(2, "0")}</i>
+                {item}
+              </Link>
+            ))}
           </div>
-          <SearchForm path="/resource" />
-        </div>
-        <div>
-          <Card className="h-full">
-            <CardContent className="p-5 h-full">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="font-bold">热门搜索</h2>
-              </div>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
-                {hotResources.map((item, index) => (
-                  <li key={item}>
-                    <Link
-                      href={`/resource?q=${item}`}
-                      title={item}
-                      className="flex items-center gap-2 group"
-                    >
-                      <span className="text-xs block text-orange-500 font-bold min-w-5">
-                        {index + 1}
-                      </span>
-                      <span className="text-sm group-hover:text-blue-500 text-gray-700 dark:text-muted-foreground line-clamp-1">
-                        {item}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
+        )}
       </div>
+
+      <aside className="px-hero-card" aria-label="盘小子 馆藏卡">
+        <div className="px-hc-top">
+          <span>馆藏卡 · No.0001</span>
+          <span>INDEX</span>
+        </div>
+        <div className="px-hc-logo">
+          <img
+            src={LOGO_SRC}
+            alt="盘小子 形象：蓝色卷发的卡通小男孩"
+            width={176}
+            height={178}
+          />
+        </div>
+        <div className="px-hc-name">
+          <b>盘小子</b>
+          <span>目录管理员</span>
+        </div>
+        <div className="px-hc-stats">
+          <div>
+            <b>{formattedCount}</b>
+            <span>条收录索引</span>
+          </div>
+          <div>
+            <b>4</b>
+            <span>家网盘来源</span>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }

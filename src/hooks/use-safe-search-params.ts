@@ -1,5 +1,5 @@
 import { useSearchParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 /**
  * 安全地使用 useSearchParams hook，避免 Next.js 15 中的 Suspense 要求

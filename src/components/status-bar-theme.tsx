@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { useTheme } from "next-themes";
+import { useEffect } from "react";
 
 export function StatusBarTheme() {
   const { resolvedTheme } = useTheme();
@@ -25,7 +25,7 @@ export function StatusBarTheme() {
       // 设置主题颜色
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       if (themeColorMeta) {
-        themeColorMeta.setAttribute("content", isDark ? "#1a1a1a" : "#ffffff");
+        themeColorMeta.setAttribute("content", isDark ? "#14110D" : "#F3EDE0");
       }
     };
 

@@ -1,130 +1,95 @@
 "use client";
 
-import Link from "next/link";
-import { Logo } from "./logo";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Button } from "./ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { type MouseEvent, useSyncExternalStore } from "react";
+import { ActiveNav } from "./active-nav";
+import { Logo } from "./logo";
 
 const navItems = [
   { label: "首页", href: "/" },
   { label: "资源", href: "/resource" },
+  { label: "搜索指南", href: "/guide" },
   { label: "联系我们", href: "/contact" },
 ];
 
+// 重复点击当前入口时回到页首，避免停留在旧的滚动位置。
+function revisit(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  if (event.currentTarget.href !== window.location.href) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+}
+
+function subscribe(notify: () => void) {
+  window.addEventListener("hashchange", notify);
+  window.addEventListener("popstate", notify);
+  window.addEventListener("pageshow", notify);
+  return () => {
+    window.removeEventListener("hashchange", notify);
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener("pageshow", notify);
+  };
+}
+
 export function Header() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  const hash = useSyncExternalStore(
+    subscribe,
+    () => window.location.hash,
+    () => "",
+  );
+  const activeHref = pathname.startsWith("/resource/") ? "/resource" : pathname;
+  // 带锚点时由浏览器原生处理同页跳转；Next 的 pushState 不会触发 hashchange。
+  const Home = pathname === "/" && hash ? "a" : Link;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background">
-      <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/" title="盘小子" className="flex items-center gap-2">
-            <Logo size={32} />
-            <span className="text-xl font-bold text-blue-500">盘小子</span>
-          </Link>
-          <nav className="hidden md:flex">
-            <ul className="flex gap-5">
-              {navItems.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/" && pathname?.startsWith(item.href));
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      title={item.label}
-                      className={`text-sm font-medium ${
-                        isActive
-                          ? "text-blue-500 font-semibold"
-                          : "text-gray-600 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-        <div className="flex items-center gap-2">
-          {/* 主题切换：右侧按钮 */}
-          <ThemeToggle />
-          {/* <Button variant="outline" size="sm" className="hidden md:flex">
-            登录/注册
-          </Button>
-          <div className="rounded-full bg-gray-100 p-1">
-            <span className="text-xs">用户</span>
-          </div> */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="md:hidden"
-            onClick={toggleMobileMenu}
-            aria-label="切换菜单"
+    <header className="px-header">
+      <div className="px-wrap px-header-inner">
+        <div className="px-header-left">
+          <Home
+            href="/"
+            onClick={revisit}
+            title="盘小子"
+            className="px-brand"
+            aria-label="盘小子 首页"
           >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {isMobileMenuOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </Button>
+            <Logo size={38} />
+            <span className="px-brand-txt">
+              <b>盘小子</b>
+              <small>PAN XIAO ZI</small>
+            </span>
+          </Home>
+          <ActiveNav className="px-nav" label="主导航" activeKey={activeHref}>
+            {navItems.map((item) => {
+              const isActive = item.href === activeHref;
+              const NavLink = item.href === "/" ? Home : Link;
+              return (
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  onClick={revisit}
+                  title={item.label}
+                  className={isActive ? "px-active" : undefined}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </NavLink>
+              );
+            })}
+          </ActiveNav>
         </div>
+        <ThemeToggle />
       </div>
-
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-t bg-background">
-          <div className="container py-4">
-            <nav>
-              <ul className="space-y-3">
-                {navItems.map((item) => {
-                  const isActive =
-                    pathname === item.href ||
-                    (item.href !== "/" && pathname?.startsWith(item.href));
-
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className={`block text-base font-medium py-2 ${
-                          isActive
-                            ? "text-blue-500 font-semibold"
-                            : "text-gray-600 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400"
-                        }`}
-                        onClick={closeMobileMenu}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

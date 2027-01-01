@@ -1,68 +1,45 @@
 "use client";
 
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import type React from "react";
-import { useState, useEffect } from "react";
-import { Button } from "./ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "./ui/dialog";
-import { Loader2 } from "lucide-react";
-import dynamic from "next/dynamic";
-
-// 动态导入QRCode组件，避免SSR问题
-const QRCode = dynamic(() => import("react-qr-code"), {
-  ssr: false,
-  loading: () => <Loader2 className="h-8 w-8 animate-spin text-primary" />,
-});
-
+import { useState } from "react";
 interface ClientLinkProps {
+  diskName: string;
   id: number;
   title: string;
   categoryKey: string;
   url: string;
   externalUrl: string;
-  children?: React.ReactNode; // 子元素
-  [key: string]: unknown; // 允许任意其他 props
+  children?: React.ReactNode;
+  className?: string;
+}
+
+function getHost(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return "";
+  }
 }
 
 export function ClientLink({
   id,
+  diskName,
   title,
   categoryKey,
   url,
   externalUrl,
   children,
-  ...restProps
-}: ClientLinkProps): JSX.Element {
+  className,
+}: ClientLinkProps) {
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [successUrl, setSuccessUrl] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
-
-  // 检测是否为移动端
-  useEffect(() => {
-    const checkMobile = () => {
-      const userAgent = navigator.userAgent;
-      const isMobileDevice =
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-          userAgent,
-        );
-      setIsMobile(isMobileDevice);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
+  const [error, setError] = useState(false);
   const handleClick = async () => {
-    // 如果已有URL，直接显示二维码
+    setError(false);
+    // 如果已有URL，直接显示
     if (url) {
       setSuccessUrl(url);
       setDialogOpen(true);
@@ -88,69 +65,77 @@ export function ClientLink({
       const data = await response.json();
       const newUrl = data.url;
 
-      // 设置成功URL并打开弹窗
-      setSuccessUrl(newUrl);
-      setDialogOpen(true);
+      if (!response.ok || !newUrl) throw new Error("链接不可用");
+      if (newUrl) {
+        setSuccessUrl(newUrl);
+        setDialogOpen(true);
+      }
     } catch (error) {
-      console.error("转存失败:", error);
+      setError(true);
     } finally {
       setLoading(false);
     }
   };
 
+  const host = getHost(successUrl);
+
   return (
     <>
-      <Button
-        variant="ghost"
+      <button
+        type="button"
+        className={`px-btn ${className ?? ""}`}
         onClick={handleClick}
-        {...restProps}
         disabled={loading}
       >
-        {loading ? "获取中..." : children}
-      </Button>
+        {loading ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            获取中…
+          </>
+        ) : (
+          children
+        )}
+      </button>
 
-      <Dialog
-        open={dialogOpen}
-        onOpenChange={(open) => {
-          setDialogOpen(open);
-        }}
-      >
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>扫描二维码</DialogTitle>
-            <DialogDescription>
-              请使用手机扫描二维码访问资源链接
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col items-center justify-center py-4 space-y-4">
-            <div className="bg-white p-4 rounded-md">
-              {successUrl && <QRCode value={successUrl} size={200} />}
+      {error && (
+        <span role="alert" className="px-error">
+          获取失败，请重试
+        </span>
+      )}
+      <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="px-overlay" />
+          <Dialog.Content className="px-dialog">
+            <div className="px-dialog-ic">
+              <ArrowUpRight size={20} strokeWidth={1.8} />
             </div>
-          </div>
-          <DialogFooter className="sm:justify-between">
-            <div className="flex-1 flex flex-col gap-2">
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setDialogOpen(false);
-                }}
-              >
-                关闭
-              </Button>
-              {isMobile && (
-                <Button
-                  onClick={() => {
-                    window.open(successUrl, "_blank");
-                    setDialogOpen(false);
-                  }}
+            <Dialog.Title asChild>
+              <h3 className="px-dialog-title">前往{diskName}</h3>
+            </Dialog.Title>
+            <Dialog.Description>
+              该链接由第三方分享者提供，盘小子不存储任何文件。请确认即将访问的域名：
+            </Dialog.Description>
+            <div className="px-domain">
+              <span>目标域名</span>
+              <code>{host || "无效地址"}</code>
+            </div>
+            <div className="px-dialog-actions">
+              <Dialog.Close className="px-btn px-btn-ghost">取消</Dialog.Close>
+              {host && /^https?:\/\//i.test(successUrl) && (
+                <a
+                  className="px-btn px-btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={successUrl}
+                  onClick={() => setDialogOpen(false)}
                 >
-                  打开链接
-                </Button>
+                  继续访问
+                </a>
               )}
             </div>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }
