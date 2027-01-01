@@ -1,17 +1,17 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import {
-	createRootRoute,
-	HeadContent,
-	Link,
-	Scripts,
-} from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { env } from "#/env";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
+import { Layout } from "#/px/components/layout";
+import { NotFound } from "#/px/components/not-found";
+import { StatusBarTheme } from "#/px/components/status-bar-theme";
+import { ThemeProvider } from "#/px/shims/next-themes";
+import pxCss from "../px/px.css?url";
 import appCss from "../styles.css?url";
 
-const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
+// 与 main 的 next-themes（attribute=class, storageKey=pxz-theme,
+// defaultTheme=light, enableSystem=false）保持一致的初始化脚本。
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('pxz-theme');if(t!=='light'&&t!=='dark')t='light';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;}catch(e){}})();`;
 const DEFAULT_TITLE = "盘小子 - 网盘资源搜索与发现";
 const DEFAULT_DESCRIPTION =
 	"盘小子提供夸克网盘、百度网盘等公开分享资源的聚合检索，展示资源分类、更新时间和网盘来源，帮助用户更快核对并找到所需内容。";
@@ -31,7 +31,7 @@ export const Route = createRootRoute({
 				content: DEFAULT_DESCRIPTION,
 			},
 			{ name: "author", content: "盘小子" },
-			{ name: "theme-color", content: "#ffffff" },
+			{ name: "theme-color", content: "#F3EDE0" },
 			{ name: "format-detection", content: "telephone=no" },
 			{ name: "referrer", content: "strict-origin-when-cross-origin" },
 			{
@@ -65,6 +65,10 @@ export const Route = createRootRoute({
 				rel: "stylesheet",
 				href: appCss,
 			},
+			{
+				rel: "stylesheet",
+				href: pxCss,
+			},
 			{ rel: "icon", href: "/favicon.ico" },
 			{ rel: "apple-touch-icon", href: "/icons/icon-192x192.png" },
 			{ rel: "manifest", href: "/manifest.json" },
@@ -90,34 +94,9 @@ export const Route = createRootRoute({
 	shellComponent: RootDocument,
 });
 
-function NotFound() {
-	return (
-		<main className="container mx-auto min-h-[60vh] px-4 py-16 text-center">
-			<title>页面不存在 - 盘小子</title>
-			<meta name="robots" content="noindex, follow" />
-			<p className="text-sm font-medium text-primary">404</p>
-			<h1 className="mt-3 text-3xl font-bold">页面不存在或已被移除</h1>
-			<p className="mt-4 text-muted-foreground">
-				请检查地址，或返回资源列表继续搜索。
-			</p>
-			<div className="mt-8 flex justify-center gap-3">
-				<Link to="/" className="rounded-md border px-4 py-2 hover:bg-muted">
-					返回首页
-				</Link>
-				<Link
-					to="/resource"
-					className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-				>
-					浏览资源
-				</Link>
-			</div>
-		</main>
-	);
-}
-
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="zh-CN" suppressHydrationWarning>
+		<html lang="zh" suppressHydrationWarning>
 			<head>
 				{/** biome-ignore lint/security/noDangerouslySetInnerHtml: We control this script */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
@@ -136,10 +115,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				/>
 				<HeadContent />
 			</head>
-			<body className="font-sans antialiased wrap-anywhere selection:bg-[rgba(79,184,178,0.24)]">
-				<Header />
-				{children}
-				<Footer />
+			<body>
+				<ThemeProvider>
+					<StatusBarTheme />
+					<Layout>{children}</Layout>
+				</ThemeProvider>
 				{import.meta.env.DEV ? (
 					<TanStackDevtools
 						config={{

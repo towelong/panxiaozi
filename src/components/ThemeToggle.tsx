@@ -1,4 +1,9 @@
-import { IconCheck, IconDeviceDesktop, IconMoon, IconRobot, IconSun } from "@tabler/icons-react";
+import {
+	IconCheck,
+	IconDeviceDesktop,
+	IconMoon,
+	IconSun,
+} from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import {

@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getResourceCount, getResourceRange } from "#/db/queries/resource";
 import { env } from "#/env";
+import { getResourceCount, getResourceRange } from "#/px/data/resource";
 import { formatTime } from "#/utils/time";
 
-export const Route = createFileRoute("/sitemap/$index.xml")({
+export const Route = createFileRoute("/sitemap/$index")({
 	server: {
 		handlers: {
 			GET: async ({ params }) => {
-				const indexMatch = /^(\d+)\.xml$/.exec(params["index.xml"]);
+				const indexMatch = /^(\d+)\.xml$/.exec(params.index);
 				if (!indexMatch) {
 					return notFoundResponse();
 				}
@@ -15,7 +15,13 @@ export const Route = createFileRoute("/sitemap/$index.xml")({
 				const index = Number(indexMatch[1]);
 				const SITEMAP_SIZE = 30000;
 				const baseUrl = env.BASE_URL.replace(/\/$/, "");
-				const totalResources = await getResourceCount();
+				// 数据层不可用时降级为仅静态页 sitemap，避免 500
+				let totalResources = 0;
+				try {
+					totalResources = getResourceCount();
+				} catch {
+					totalResources = 0;
+				}
 				const maxIndex = Math.ceil(totalResources / SITEMAP_SIZE) + 1;
 				if (index < 1 || index > maxIndex) {
 					return notFoundResponse();
@@ -24,30 +30,22 @@ export const Route = createFileRoute("/sitemap/$index.xml")({
 				let urls: Array<{ url: string; lastmod?: string }> = [];
 				if (index === 1) {
 					urls = [
-						{
-							url: baseUrl,
-						},
-						{
-							url: `${baseUrl}/resource`,
-						},
-						{
-							url: `${baseUrl}/guide`,
-							lastmod: "2026-07-14",
-						},
-						{
-							url: `${baseUrl}/about`,
-							lastmod: "2026-07-14",
-						},
-						{
-							url: `${baseUrl}/contact`,
-							lastmod: "2026-07-14",
-						},
+						{ url: baseUrl },
+						{ url: `${baseUrl}/resource` },
+						{ url: `${baseUrl}/guide`, lastmod: "2026-07-14" },
+						{ url: `${baseUrl}/about`, lastmod: "2026-07-14" },
+						{ url: `${baseUrl}/contact`, lastmod: "2026-07-14" },
 					];
 				} else {
 					const start = (index - 2) * SITEMAP_SIZE;
 					const end = start + SITEMAP_SIZE;
 					// 其他 sitemap 只包含资源路由
-					const resources = await getResourceRange(start, end);
+					let resources: ReturnType<typeof getResourceRange> = [];
+					try {
+						resources = getResourceRange(start, end);
+					} catch {
+						resources = [];
+					}
 					urls = resources.map((r) => ({
 						url: `${baseUrl}/resource/${encodeURIComponent(r.pinyin)}`,
 						lastmod: r.updatedAt

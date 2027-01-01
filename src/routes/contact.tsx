@@ -1,83 +1,58 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ImagePreview } from "#/components/ImagePreview";
-import { SITE_URL, serializeJsonLd } from "#/lib/seo";
-
+import { createFileRoute } from "@tanstack/react-router";
+import { WechatQRModal } from "#/px/components/wechat-qr-modal";
 export const Route = createFileRoute("/contact")({
-	head: () => {
-		const title = "联系我们 - 盘小子";
-		const description =
-			"盘小子失效链接、错误信息与侵权移除反馈渠道。提交具体页面地址、问题说明和必要证明，帮助我们更快定位并处理索引信息。";
-		const canonical = `${SITE_URL}/contact`;
-		const structuredData = {
-			"@context": "https://schema.org",
-			"@type": "ContactPage",
-			name: title,
-			description,
-			url: canonical,
-			inLanguage: "zh-CN",
-			mainEntity: {
-				"@type": "Organization",
-				"@id": `${SITE_URL}/#organization`,
-				name: "盘小子",
-				email: "i@xiaozi.cc",
+	head: () => ({
+		meta: [
+			{ title: "联系我们 - 盘小子" },
+			{
+				name: "description",
+				content:
+					"盘小子致力于打造一站式网盘资源搜索平台。我们仅提供搜索服务，不存储、上传或分发任何网盘内容。",
 			},
-		};
-		return {
-			meta: [
-				{ title },
-				{ name: "description", content: description },
-				{ name: "robots", content: "index, follow" },
-				{ property: "og:type", content: "website" },
-				{ property: "og:title", content: title },
-				{ property: "og:description", content: description },
-				{ property: "og:url", content: canonical },
-			],
-			links: [{ rel: "canonical", href: canonical }],
-			scripts: [
-				{
-					type: "application/ld+json",
-					children: serializeJsonLd(structuredData),
-				},
-			],
-		};
-	},
-	component: RouteComponent,
+		],
+	}),
+	component: ContactPage,
 });
 
-function RouteComponent() {
+function ContactPage() {
+	const siteName = "盘小子";
+
 	return (
-		<main className="min-h-[65vh] w-full flex flex-col items-center px-4 py-12">
-			<h1 className="text-3xl font-bold mb-8 text-center">联系我们</h1>
-			<section className="prose prose-lg mx-auto max-w-3xl">
-				<p className="mb-4">
-					盘小子致力于打造一站式网盘资源搜索平台。我们仅提供搜索服务，不存储、上传或分发任何网盘内容。
-				</p>
+		<div className="px-wrap px-subpage">
+			<div className="px-page-head">
+				<h1 className="px-page-title">联系我们</h1>
+				<span className="px-page-meta">反馈 · 纠错 · 侵权处理</span>
+			</div>
 
-				<p className="mb-4">
-					所有资源均来自第三方网盘，请用户自行判断资源的真实性与安全性。
-				</p>
-
-				<p className="mb-4">
-					如发现链接失效、标题或描述错误、不当信息或侵权内容，请发送邮件至{" "}
-					<a
-						href="mailto:i@xiaozi.cc"
-						className="text-blue-600 hover:text-blue-800"
-					>
-						i@xiaozi.cc
-					</a>
-					。请尽量附上具体页面地址、问题说明；侵权移除请求还应包含权利人身份和必要的权利证明，以便准确定位并核查。
-				</p>
-				<p className="mb-4">
-					你也可以先阅读 <Link to="/about">收录与内容处理说明</Link>
-					，了解本站的服务边界与处理原则。
-				</p>
-				<div className="flex justify-center items-center">
-					<ImagePreview
-						src="/wechat.jpg"
-						alt="小付同学的开发日常微信公众号二维码"
-					/>
+			<div className="px-contact-grid">
+				<div className="px-prose">
+					<p>
+						<strong>{siteName}</strong>
+						致力于打造一站式网盘资源搜索平台。我们仅提供搜索服务，不存储、上传或分发任何网盘内容。
+					</p>
+					<p>所有资源均来自第三方网盘，请用户自行判断资源的真实性与安全性。</p>
+					<p>本站秉承非营利原则运营，完全免费使用。</p>
+					<p>
+						如发现任何侵权内容，请发送邮件至{" "}
+						<a href="mailto:i@xiaozi.cc">i@xiaozi.cc</a>，我们将及时处理。
+					</p>
+					<p>
+						链接失效、内容不符或希望补充收录，也欢迎通过邮件或微信公众号留言，附上具体地址以便核查。
+					</p>
 				</div>
-			</section>
-		</main>
+
+				<aside id="wechat" className="px-contact-card">
+					<span className="px-cc-label">WECHAT · 公众号</span>
+					<WechatQRModal
+						src="/wechat.jpg"
+						alt="小付说工具"
+						className="h-auto w-full"
+					/>
+					<p>
+						微信扫码关注「小付同学的开发日常」，后台私信片名或书名，免费帮找资源。
+					</p>
+				</aside>
+			</div>
+		</div>
 	);
 }

@@ -184,7 +184,7 @@ function normalizeTitleForSimilarity(rawTitle: string): string {
 		rawTitle
 			.toLowerCase()
 			// 去掉括号内容与中英文括号
-			.replace(/[\[\]【】()（）]/g, " ")
+			.replace(/[[\]【】()（）]/g, " ")
 			// 去掉季/集/部等标识，如 第1季 / 第10集 / 第2部
 			.replace(/第?\s*\d+\s*(季|集|部)/g, " ")
 			// 去掉英文季/集标识
@@ -211,18 +211,18 @@ export function extractPrimaryTitle(rawTitle: string): string {
 	// 优先取第一个片段，避免资源描述中的补充信息干扰标题识别
 	const firstSegment =
 		normalized
-			.split(/[\/|｜]/)
+			.split(/[/|｜]/)
 			.map((s) => s.trim())
 			.find(Boolean) || normalized;
 
 	let text = firstSegment;
 	// 去掉前置标签，如【日漫】、[电影]
-	text = text.replace(/^(?:[【\[].*?[】\]]\s*)+/, "");
+	text = text.replace(/^(?:[【[].*?[】\]]\s*)+/, "");
 	text = text.replace(/^(日漫|国漫|动漫|电影|电视剧|美剧|韩剧|日剧)\s+/, "");
 	// 去掉显式年份括号，如 (2025) / （2011）
-	text = text.replace(/[\(\[（【]\s*(19|20)\d{2}[^)\]）】]*[\)\]）】]/g, " ");
+	text = text.replace(/[([（【]\s*(19|20)\d{2}[^)\]）】]*[)\]）】]/g, " ");
 	// 去掉集数类括号，如（63集）
-	text = text.replace(/[\(\[（【]\s*\d+\s*集[^)\]）】]*[\)\]）】]/g, " ");
+	text = text.replace(/[([（【]\s*\d+\s*集[^)\]）】]*[)\]）】]/g, " ");
 
 	const boundaryRules = [
 		/\s+(4k|8k|1080p|720p|2160p)\S*/i,
@@ -241,7 +241,7 @@ export function extractPrimaryTitle(rawTitle: string): string {
 
 	text = text.slice(0, cutIndex);
 	text = text
-		.replace(/[^\p{L}\p{N}\s·:：\-]/gu, " ")
+		.replace(/[^\p{L}\p{N}\s·:：-]/gu, " ")
 		.replace(/\s+/g, " ")
 		.trim();
 	// 你要求的规则：中间有空格时按空格切分，只取第一个
@@ -252,7 +252,7 @@ export function extractPrimaryTitle(rawTitle: string): string {
 	// 兜底：提取失败时返回原首片段
 	if (text.length < 2) {
 		return firstSegment
-			.replace(/[^\p{L}\p{N}\s·:：\-]/gu, " ")
+			.replace(/[^\p{L}\p{N}\s·:：-]/gu, " ")
 			.replace(/\s+/g, " ")
 			.trim();
 	}
@@ -307,9 +307,7 @@ export async function getRelatedResources(
 		const isExact = candidateTitle === queryTitle ? 1 : 0;
 		const isPrefix = candidateTitle.startsWith(queryTitle) ? 1 : 0;
 		const isIncludes = candidateTitle.includes(queryTitle) ? 1 : 0;
-		const lengthGap = Math.abs(
-			candidateTitle.length - queryTitle.length,
-		);
+		const lengthGap = Math.abs(candidateTitle.length - queryTitle.length);
 		const hotScore = it.hotNum || 0;
 		const updatedTs = it.updatedAt?.getTime?.() || 0;
 

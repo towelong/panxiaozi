@@ -8,7 +8,7 @@ import { resourceDisk } from "../schema";
  * @param url 新的URL
  */
 export async function updateResourceDiskUrl(id: number, url: string) {
-  await db.update(resourceDisk).set({ url }).where(eq(resourceDisk.id, id));
+	await db.update(resourceDisk).set({ url }).where(eq(resourceDisk.id, id));
 }
 
 /**
@@ -17,12 +17,12 @@ export async function updateResourceDiskUrl(id: number, url: string) {
  * @returns 资源磁盘URL
  */
 export async function getResourceDiskUrl(id: number) {
-  const result = await db
-    .select()
-    .from(resourceDisk)
-    .where(eq(resourceDisk.id, id));
-  if (result.length === 0) {
-    return null;
-  }
-  return result[0].url;
+	const result = await db
+		.select()
+		.from(resourceDisk)
+		.where(eq(resourceDisk.id, id));
+	if (result.length === 0) {
+		return null;
+	}
+	return result[0].url;
 }

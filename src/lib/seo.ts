@@ -3,10 +3,7 @@ export const SITE_NAME = "盘小子";
 const TITLE_BRAND_SUFFIX = ` - ${SITE_NAME}`;
 const DESCRIPTION_MAX_LENGTH = 160;
 
-export function buildCanonicalUrl(
-	pathname: string,
-	search?: object,
-) {
+export function buildCanonicalUrl(pathname: string, search?: object) {
 	const url = new URL(pathname === "/" ? SITE_URL : `${SITE_URL}${pathname}`);
 
 	if (search) {
@@ -48,10 +45,7 @@ function normalizePlainText(value: string) {
 	return value.replace(/\s+/g, " ").trim();
 }
 
-function appendSearchParams(
-	params: URLSearchParams,
-	search: object,
-) {
+function appendSearchParams(params: URLSearchParams, search: object) {
 	for (const [key, value] of Object.entries(search)) {
 		if (value === undefined || value === null || value === "") {
 			continue;

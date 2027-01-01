@@ -23,7 +23,10 @@ export function ImagePreview({ src, alt, className }: ImagePreviewProps) {
 				/>
 			</DialogTrigger>
 
-			<DialogContent className="max-w-5xl border-none bg-transparent p-0 shadow-none" aria-describedby={undefined}>
+			<DialogContent
+				className="max-w-5xl border-none bg-transparent p-0 shadow-none"
+				aria-describedby={undefined}
+			>
 				{/* 预览的大图 */}
 				<DialogTitle className="sr-only">{alt}</DialogTitle>
 				<img
