@@ -49,80 +49,111 @@
 --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ============================================================
+   纸上目录 · 设计令牌（自 main 分支移植）
+   暖纸底 + 墨黑 + 锡蓝 + 朱红；标题宋体、正文黑体、编号等宽。
+   仅覆盖 shadcn 语义变量与基础排版，不改动组件结构与功能逻辑。
+   ============================================================ */
 :root {
-  --background: oklch(1 0 0);
---foreground: oklch(0.148 0.004 228.8);
---card: oklch(1 0 0);
---card-foreground: oklch(0.148 0.004 228.8);
---popover: oklch(1 0 0);
---popover-foreground: oklch(0.148 0.004 228.8);
---primary: oklch(0.488 0.243 264.376);
---primary-foreground: oklch(0.97 0.014 254.604);
---secondary: oklch(0.967 0.001 286.375);
---secondary-foreground: oklch(0.21 0.006 285.885);
---muted: oklch(0.963 0.002 197.1);
---muted-foreground: oklch(0.56 0.021 213.5);
---accent: oklch(0.488 0.243 264.376);
---accent-foreground: oklch(0.97 0.014 254.604);
---destructive: oklch(0.577 0.245 27.325);
---border: oklch(0.925 0.005 214.3);
---input: oklch(0.925 0.005 214.3);
---ring: oklch(0.723 0.014 214.4);
---chart-1: oklch(0.809 0.105 251.813);
---chart-2: oklch(0.623 0.214 259.815);
---chart-3: oklch(0.546 0.245 262.881);
---chart-4: oklch(0.488 0.243 264.376);
---chart-5: oklch(0.424 0.199 265.638);
---radius: 0;
---sidebar: oklch(0.987 0.002 197.1);
---sidebar-foreground: oklch(0.148 0.004 228.8);
---sidebar-primary: oklch(0.546 0.245 262.881);
---sidebar-primary-foreground: oklch(0.97 0.014 254.604);
---sidebar-accent: oklch(0.963 0.002 197.1);
---sidebar-accent-foreground: oklch(0.218 0.008 223.9);
---sidebar-border: oklch(0.925 0.005 214.3);
---sidebar-ring: oklch(0.723 0.014 214.4);
+  --background: hsl(41 44% 92%);
+--foreground: hsl(30 21% 8%);
+--card: hsl(43 100% 97%);
+--card-foreground: hsl(30 21% 8%);
+--popover: hsl(43 100% 97%);
+--popover-foreground: hsl(30 21% 8%);
+--primary: hsl(218 78% 47%);
+--primary-foreground: hsl(43 100% 97%);
+--secondary: hsl(41 40% 87%);
+--secondary-foreground: hsl(30 21% 8%);
+--muted: hsl(41 40% 87%);
+--muted-foreground: hsl(37 13% 38%);
+--accent: hsl(41 40% 87%);
+--accent-foreground: hsl(30 21% 8%);
+--destructive: hsl(12 75% 44%);
+--destructive-foreground: hsl(43 100% 97%);
+--border: hsl(40 29% 77%);
+--input: hsl(40 29% 77%);
+--ring: hsl(12 75% 44%);
+--chart-1: hsl(218 78% 47%);
+--chart-2: hsl(12 75% 44%);
+--chart-3: hsl(40 70% 35%);
+--chart-4: hsl(168 40% 30%);
+--chart-5: hsl(37 13% 38%);
+--radius: 0.25rem;
+--sidebar: hsl(43 100% 97%);
+--sidebar-foreground: hsl(30 21% 8%);
+--sidebar-primary: hsl(218 78% 47%);
+--sidebar-primary-foreground: hsl(43 100% 97%);
+--sidebar-accent: hsl(41 40% 87%);
+--sidebar-accent-foreground: hsl(30 21% 8%);
+--sidebar-border: hsl(40 29% 77%);
+--sidebar-ring: hsl(12 75% 44%);
+
+--font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+--font-serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", Georgia, serif;
+--font-mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", Consolas, monospace;
 }
 
 .dark {
-  --background: oklch(0.148 0.004 228.8);
---foreground: oklch(0.987 0.002 197.1);
---card: oklch(0.218 0.008 223.9);
---card-foreground: oklch(0.987 0.002 197.1);
---popover: oklch(0.218 0.008 223.9);
---popover-foreground: oklch(0.987 0.002 197.1);
---primary: oklch(0.424 0.199 265.638);
---primary-foreground: oklch(0.97 0.014 254.604);
---secondary: oklch(0.274 0.006 286.033);
---secondary-foreground: oklch(0.985 0 0);
---muted: oklch(0.275 0.011 216.9);
---muted-foreground: oklch(0.723 0.014 214.4);
---accent: oklch(0.424 0.199 265.638);
---accent-foreground: oklch(0.97 0.014 254.604);
---destructive: oklch(0.704 0.191 22.216);
---border: oklch(1 0 0 / 10%);
---input: oklch(1 0 0 / 15%);
---ring: oklch(0.56 0.021 213.5);
---chart-1: oklch(0.809 0.105 251.813);
---chart-2: oklch(0.623 0.214 259.815);
---chart-3: oklch(0.546 0.245 262.881);
---chart-4: oklch(0.488 0.243 264.376);
---chart-5: oklch(0.424 0.199 265.638);
---sidebar: oklch(0.218 0.008 223.9);
---sidebar-foreground: oklch(0.987 0.002 197.1);
---sidebar-primary: oklch(0.623 0.214 259.815);
---sidebar-primary-foreground: oklch(0.97 0.014 254.604);
---sidebar-accent: oklch(0.275 0.011 216.9);
---sidebar-accent-foreground: oklch(0.987 0.002 197.1);
---sidebar-border: oklch(1 0 0 / 10%);
---sidebar-ring: oklch(0.56 0.021 213.5);
+  --background: hsl(34 21% 6%);
+--foreground: hsl(39 54% 91%);
+--card: hsl(35 24% 10%);
+--card-foreground: hsl(39 54% 91%);
+--popover: hsl(35 24% 10%);
+--popover-foreground: hsl(39 54% 91%);
+--primary: hsl(218 100% 75%);
+--primary-foreground: hsl(219 40% 9%);
+--secondary: hsl(33 24% 14%);
+--secondary-foreground: hsl(39 54% 91%);
+--muted: hsl(33 24% 14%);
+--muted-foreground: hsl(37 16% 54%);
+--accent: hsl(33 24% 14%);
+--accent-foreground: hsl(39 54% 91%);
+--destructive: hsl(15 100% 63%);
+--destructive-foreground: hsl(219 40% 9%);
+--border: hsl(33 22% 18%);
+--input: hsl(33 22% 18%);
+--ring: hsl(15 100% 63%);
+--chart-1: hsl(218 78% 47%);
+--chart-2: hsl(12 75% 44%);
+--chart-3: hsl(40 70% 35%);
+--chart-4: hsl(168 40% 30%);
+--chart-5: hsl(37 13% 38%);
+--sidebar: hsl(35 24% 10%);
+--sidebar-foreground: hsl(39 54% 91%);
+--sidebar-primary: hsl(218 100% 75%);
+--sidebar-primary-foreground: hsl(219 40% 9%);
+--sidebar-accent: hsl(33 24% 14%);
+--sidebar-accent-foreground: hsl(39 54% 91%);
+--sidebar-border: hsl(33 22% 18%);
+--sidebar-ring: hsl(15 100% 63%);
 }
 
 @layer base {
 * {
   @apply border-border outline-ring/50;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 body {
   @apply bg-background text-foreground;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+}
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 }
