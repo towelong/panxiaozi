@@ -1,10 +1,10 @@
-import { catalogOrder } from "./category-tabs";
-import Link from "next/link";
 import { getCategoryList } from "@/lib/db/queries/category";
 import {
   getHomeResource,
   getResourceCountByCategory,
 } from "@/lib/db/queries/resource";
+import Link from "next/link";
+import { catalogOrder } from "./category-tabs";
 import { PosterCard } from "./poster-card";
 
 export async function ResourceList() {

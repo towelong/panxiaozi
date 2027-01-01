@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
-import Script from "next/script";
-import { ThemeProvider } from "@/components/theme-provider";
 import { StatusBarTheme } from "@/components/status-bar-theme";
+import { ThemeProvider } from "@/components/theme-provider";
+import Script from "next/script";
 
 export const viewport = {
   themeColor: "#F3EDE0",

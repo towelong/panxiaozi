@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { LOGO_SRC } from "@/components/logo";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
     <div className="px-wrap">
       <div className="px-notfound">
-        {/* biome-ignore lint/performance/noImgElement: 空态站标 */}
         <img src={LOGO_SRC} alt="" width={96} height={97} />
         <span className="px-nf-code">404 · NOT FOUND</span>
         <h1>这一页没有收录</h1>

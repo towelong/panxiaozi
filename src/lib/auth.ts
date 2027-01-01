@@ -1,5 +1,5 @@
-import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
+import { cookies } from "next/headers";
 import { findUserById } from "./db/queries/user";
 
 export type UserSession = {

@@ -27,10 +27,10 @@ export default function ClickboardButton({ text }: { text: string }) {
         <Copy size={17} strokeWidth={1.7} />
         复制标题
       </button>
-      <div role="status" className={`px-toast ${status ? "px-show" : ""}`}>
+      <output className={`px-toast ${status ? "px-show" : ""}`}>
         {status === "已复制资源标题" && <Check size={15} />}
         {status}
-      </div>
+      </output>
     </>
   );
 }

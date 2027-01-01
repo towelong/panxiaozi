@@ -1,13 +1,13 @@
+import type { PageResult } from "@/types";
 import { and, count, desc, eq, inArray, like, or } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db } from "../index";
 import {
   type Resource,
-  resource,
   type ResourceDisk,
+  resource,
   resourceDisk,
 } from "../schema";
-import type { PageResult } from "@/types";
 
 // 每周刷新排行，只缓存 ID；展示时重新检查首页许可并读取最新标题和日期。
 const weeklyIds = unstable_cache(

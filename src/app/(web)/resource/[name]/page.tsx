@@ -1,23 +1,23 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Info, MessageSquare } from "lucide-react";
+import ClickboardButton from "@/components/clickboard-button";
+import { ClientLink } from "@/components/client-link";
+import { PosterCard } from "@/components/poster-card";
+import {
+  ResourceCover,
+  SourceStamp,
+  coverTitle,
+  getDiskMeta,
+} from "@/components/resource-cover";
+import { getCategoryList } from "@/lib/db/queries/category";
 import {
   getRelatedResources,
   getResourceByPinyin,
 } from "@/lib/db/queries/resource";
-import { ClientLink } from "@/components/client-link";
-import ClickboardButton from "@/components/clickboard-button";
-import type { Metadata } from "next";
-import { formatDateShort } from "@/utils";
 import type { Resource } from "@/lib/db/schema";
-import { getCategoryList } from "@/lib/db/queries/category";
-import {
-  coverTitle,
-  getDiskMeta,
-  ResourceCover,
-  SourceStamp,
-} from "@/components/resource-cover";
-import { PosterCard } from "@/components/poster-card";
+import { formatDateShort } from "@/utils";
+import { ArrowUpRight, ChevronDown, Info, MessageSquare } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,

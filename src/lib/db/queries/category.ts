@@ -1,7 +1,7 @@
 import { db } from "@/lib/db/index";
-import { category, type Category } from "@/lib/db/schema";
+import { type Category, category } from "@/lib/db/schema";
 import type { PageResult } from "@/types";
-import { like, eq, count } from "drizzle-orm";
+import { count, eq, like } from "drizzle-orm";
 // 获取所有分类
 export async function getCategoryList(): Promise<Category[]> {
   return await db.select().from(category);

@@ -1,7 +1,7 @@
-import type React from "react";
 import type { Category, Resource } from "@/lib/db/schema";
-import Link from "next/link";
 import { formatDateShort } from "@/utils";
+import Link from "next/link";
+import type React from "react";
 import { LOGO_SRC } from "./logo";
 import { ResourceCover, SourceStamp } from "./resource-cover";
 

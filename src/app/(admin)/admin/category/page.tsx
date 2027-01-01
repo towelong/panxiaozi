@@ -1,16 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
@@ -20,14 +11,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, Pencil, Trash2 } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { useSetTitle } from "@/contexts/title-context";
-import Pagination from "@/components/pagination";
-import { useForm } from "react-hook-form";
-import { Category } from "@/lib/db/schema";
-import { getTotalPages } from "@/utils";
 import { useSafeSearchParams } from "@/hooks/use-safe-search-params";
+import type { Category } from "@/lib/db/schema";
+import { getTotalPages } from "@/utils";
+import { Pencil, PlusCircle, Trash2 } from "lucide-react";
+import { Suspense, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 // 定义搜索表单数据类型
 interface SearchFormData {
   name: string;
@@ -48,13 +48,13 @@ export default function AdminCategory() {
     // 从URL参数中获取页码
     const pageParam = searchParams.get("page");
     if (pageParam) {
-      setPage(parseInt(pageParam));
+      setPage(Number.parseInt(pageParam));
     }
 
     getCategories();
   }, [searchParams]); // 添加searchParams作为依赖项
 
-  const getCategories = async (name: string = "") => {
+  const getCategories = async (name = "") => {
     // 设置加载状态为true
     setLoading(true);
 
@@ -65,9 +65,8 @@ export default function AdminCategory() {
         params.append("name", name);
       }
 
-      const currentPage = searchParams.get("page")
-        ? parseInt(searchParams.get("page")!)
-        : page;
+      const urlPage = searchParams.get("page");
+      const currentPage = urlPage ? Number.parseInt(urlPage) : page;
 
       params.append("page", currentPage.toString());
       params.append("pageSize", pageSize.toString());
@@ -87,7 +86,7 @@ export default function AdminCategory() {
   };
 
   const saveCategory = async (name: string, key: string, id?: number) => {
-    const res = await fetch(`/api/category/save`, {
+    const res = await fetch("/api/category/save", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -164,7 +163,7 @@ export default function AdminCategory() {
     }
 
     try {
-      const res = await fetch(`/api/category/delete`, {
+      const res = await fetch("/api/category/delete", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

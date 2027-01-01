@@ -1,6 +1,6 @@
+import type { Category } from "@/lib/db/schema";
 import Link from "next/link";
 import { ActiveNav } from "./active-nav";
-import type { Category } from "@/lib/db/schema";
 
 const order: string[] = [
   "电视剧",

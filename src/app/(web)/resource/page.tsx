@@ -1,17 +1,16 @@
-import { redirect } from "next/navigation";
+import { CategoryTabs } from "@/components/category-tabs";
+import Pagination from "@/components/pagination";
+import SearchForm, { SortSelect } from "@/components/search-form";
+import SearchResults from "@/components/search-results";
+import { getCategoryList } from "@/lib/db/queries/category";
+import { getHotResource, getResourcePageList } from "@/lib/db/queries/resource";
 import {
+  type ResourceParams,
   resourceFilters,
   resourceHref,
-  type ResourceParams,
 } from "@/lib/resource-filters";
-import { SortSelect } from "@/components/search-form";
-import SearchResults from "@/components/search-results";
-import Pagination from "@/components/pagination";
-import SearchForm from "@/components/search-form";
-import { CategoryTabs } from "@/components/category-tabs";
-import { getHotResource, getResourcePageList } from "@/lib/db/queries/resource";
 import type { Metadata } from "next";
-import { getCategoryList } from "@/lib/db/queries/category";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({
   searchParams,

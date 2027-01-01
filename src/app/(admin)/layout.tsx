@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { TitleProvider } from "@/contexts/title-context";
-import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: `${process.env.SITE_NAME} - 高质量网盘资源搜索引擎`,

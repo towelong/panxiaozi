@@ -1,16 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
@@ -20,23 +11,32 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusCircle, Pencil, Trash2 } from "lucide-react";
-import { useSetTitle } from "@/contexts/title-context";
-import Pagination from "@/components/pagination";
-import { useForm } from "react-hook-form";
-import { Resource, Category } from "@/lib/db/schema";
-import { getTotalPages } from "@/utils";
-import { useSearchParams } from "next/navigation";
-import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
-  SelectValue,
-  SelectTrigger,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { useSetTitle } from "@/contexts/title-context";
+import type { Category, Resource } from "@/lib/db/schema";
+import { getTotalPages } from "@/utils";
+import { Pencil, PlusCircle, Trash2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 
 // 定义搜索表单数据类型
 interface SearchFormData {
@@ -71,14 +71,14 @@ export default function AdminResource() {
     // 从URL参数中获取页码
     const pageParam = searchParams.get("page");
     if (pageParam) {
-      setPage(parseInt(pageParam));
+      setPage(Number.parseInt(pageParam));
     }
 
     getResources();
     getCategories();
   }, [searchParams]); // 添加searchParams作为依赖项
 
-  const getResources = async (title: string = "") => {
+  const getResources = async (title = "") => {
     // 设置加载状态为true
     setLoading(true);
 
@@ -89,9 +89,8 @@ export default function AdminResource() {
         params.append("title", title);
       }
 
-      const currentPage = searchParams.get("page")
-        ? parseInt(searchParams.get("page")!)
-        : page;
+      const urlPage = searchParams.get("page");
+      const currentPage = urlPage ? Number.parseInt(urlPage) : page;
 
       params.append("page", currentPage.toString());
       params.append("pageSize", pageSize.toString());
@@ -121,7 +120,7 @@ export default function AdminResource() {
     isShowHome: number,
     id?: number,
   ) => {
-    const res = await fetch(`/api/resource/save`, {
+    const res = await fetch("/api/resource/save", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -145,7 +144,7 @@ export default function AdminResource() {
   };
 
   const getCategories = async () => {
-    const res = await fetch(`/api/category/all`, {
+    const res = await fetch("/api/category/all", {
       method: "GET",
     });
     const data = await res.json();
@@ -243,7 +242,7 @@ export default function AdminResource() {
     }
 
     try {
-      const res = await fetch(`/api/resource/delete`, {
+      const res = await fetch("/api/resource/delete", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -537,7 +536,7 @@ export default function AdminResource() {
                     </TableCell>
                     <TableCell>{resource.hotNum}</TableCell>
                     <TableCell>
-                      {resource.isShowHome == 1 ? "是" : "否"}
+                      {resource.isShowHome === 1 ? "是" : "否"}
                     </TableCell>
                     <TableCell className="text-left">
                       <div className="flex justify-end gap-2">

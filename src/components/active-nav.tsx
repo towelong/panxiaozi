@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 // 只滚动导航条自身，不能让当前页签把整页从锚点或历史位置拉走。
 export function ActiveNav({

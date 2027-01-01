@@ -1,9 +1,9 @@
 "use client";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useTitle } from "@/contexts/title-context";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   const { title } = useTitle();

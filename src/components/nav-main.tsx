@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronRight, type LucideIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
   Collapsible,
@@ -44,7 +44,7 @@ export function NavMain({
 
     // 对于其他路径，检查是否为子路径，但要确保是完整路径段的匹配
     // 例如 /admin 应该匹配 /admin/dashboard，但不应匹配 /admin-settings
-    return pathname.startsWith(itemPath + "/") || pathname === itemPath;
+    return pathname.startsWith(`${itemPath}/`) || pathname === itemPath;
   };
 
   return (

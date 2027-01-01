@@ -1,11 +1,11 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import bcrypt from "bcryptjs";
+import * as dotenv from "dotenv";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { user } from "../lib/db/schema";
-import { eq } from "drizzle-orm";
-import * as dotenv from "dotenv";
-import path from "path";
-import { fileURLToPath } from "url";
 
 // 获取项目根目录并加载环境变量
 const __filename = fileURLToPath(import.meta.url);

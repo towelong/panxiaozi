@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Resource } from "@/lib/db/schema";
+import Link from "next/link";
 
 import { ResourceCover, coverTitle } from "./resource-cover";
 

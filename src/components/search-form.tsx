@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 interface SearchFormProps {
   initialQuery?: string;
@@ -122,9 +122,11 @@ export function SortSelect({ value }: { value: "relevance" | "date" }) {
         value={value}
         onChange={(event) => {
           const next = new URLSearchParams(window.location.search);
-          next.set("sort", event.target.value);
+          if (event.target.value === "relevance") next.delete("sort");
+          else next.set("sort", event.target.value);
           next.delete("page");
-          router.push(`/resource?${next}`);
+          const queryString = next.toString();
+          router.push(queryString ? `/resource?${queryString}` : "/resource");
         }}
       >
         <option value="relevance">按相关度</option>

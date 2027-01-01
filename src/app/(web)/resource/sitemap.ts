@@ -1,7 +1,4 @@
-import {
-  getResourceCount,
-  getResourceRange,
-} from "@/lib/db/queries/resource";
+import { getResourceCount, getResourceRange } from "@/lib/db/queries/resource";
 import type { MetadataRoute } from "next";
 
 export const revalidate = 300;
