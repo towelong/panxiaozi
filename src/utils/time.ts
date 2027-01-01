@@ -10,6 +10,9 @@ dayjs.extend(timezone);
 
 dayjs.tz.setDefault("Asia/Shanghai");
 
-export const formatTime = (time: string, format: string = "YYYY-MM-DD HH:mm:ss") => {
+export const formatTime = (
+	time: string,
+	format: string = "YYYY-MM-DD HH:mm:ss",
+) => {
 	return dayjs(time).tz().format(format);
 };

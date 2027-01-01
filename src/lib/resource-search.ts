@@ -4,9 +4,11 @@ export interface ResourceSearch {
 	page?: number;
 }
 
-export function validateResourceSearch(
-	search: { q?: unknown; category?: unknown; page?: unknown },
-): ResourceSearch {
+export function validateResourceSearch(search: {
+	q?: unknown;
+	category?: unknown;
+	page?: unknown;
+}): ResourceSearch {
 	const q = typeof search.q === "string" ? search.q : undefined;
 	const category =
 		typeof search.category === "string" ? search.category : undefined;

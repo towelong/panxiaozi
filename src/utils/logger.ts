@@ -7,7 +7,11 @@ interface LogEntry {
 	[key: string]: unknown;
 }
 
-function formatLog(level: LogLevel, message: string, extra?: Record<string, unknown>) {
+function formatLog(
+	level: LogLevel,
+	message: string,
+	extra?: Record<string, unknown>,
+) {
 	const entry: LogEntry = {
 		level,
 		timestamp: new Date().toISOString(),

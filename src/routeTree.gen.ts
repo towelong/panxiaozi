@@ -17,8 +17,9 @@ import { Route as GuideRouteImport } from './routes/guide'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap.$index[.xml]'
+import { Route as SitemapIndexRouteImport } from './routes/sitemap.$index'
 import { Route as ResourceRidRouteImport } from './routes/resource/$rid'
+import { Route as ApiResourceDiskUpdateRouteImport } from './routes/api.resource-disk.update'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -60,15 +61,20 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapIndexDotxmlRoute = SitemapIndexDotxmlRouteImport.update({
-  id: '/sitemap/$index.xml',
-  path: '/sitemap/$index.xml',
+const SitemapIndexRoute = SitemapIndexRouteImport.update({
+  id: '/sitemap/$index',
+  path: '/sitemap/$index',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourceRidRoute = ResourceRidRouteImport.update({
   id: '/$rid',
   path: '/$rid',
   getParentRoute: () => ResourceRoute,
+} as any)
+const ApiResourceDiskUpdateRoute = ApiResourceDiskUpdateRouteImport.update({
+  id: '/api/resource-disk/update',
+  path: '/api/resource-disk/update',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -81,7 +87,8 @@ export interface FileRoutesByFullPath {
   '/resource': typeof ResourceRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/resource/$rid': typeof ResourceRidRoute
-  '/sitemap/$index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap/$index': typeof SitemapIndexRoute
+  '/api/resource-disk/update': typeof ApiResourceDiskUpdateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -93,7 +100,8 @@ export interface FileRoutesByTo {
   '/resource': typeof ResourceRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/resource/$rid': typeof ResourceRidRoute
-  '/sitemap/$index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap/$index': typeof SitemapIndexRoute
+  '/api/resource-disk/update': typeof ApiResourceDiskUpdateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,7 +114,8 @@ export interface FileRoutesById {
   '/resource': typeof ResourceRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/resource/$rid': typeof ResourceRidRoute
-  '/sitemap/$index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap/$index': typeof SitemapIndexRoute
+  '/api/resource-disk/update': typeof ApiResourceDiskUpdateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,7 +129,8 @@ export interface FileRouteTypes {
     | '/resource'
     | '/sitemap.xml'
     | '/resource/$rid'
-    | '/sitemap/$index.xml'
+    | '/sitemap/$index'
+    | '/api/resource-disk/update'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -132,7 +142,8 @@ export interface FileRouteTypes {
     | '/resource'
     | '/sitemap.xml'
     | '/resource/$rid'
-    | '/sitemap/$index.xml'
+    | '/sitemap/$index'
+    | '/api/resource-disk/update'
   id:
     | '__root__'
     | '/'
@@ -144,7 +155,8 @@ export interface FileRouteTypes {
     | '/resource'
     | '/sitemap.xml'
     | '/resource/$rid'
-    | '/sitemap/$index.xml'
+    | '/sitemap/$index'
+    | '/api/resource-disk/update'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,7 +168,8 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ResourceRoute: typeof ResourceRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
+  SitemapIndexRoute: typeof SitemapIndexRoute
+  ApiResourceDiskUpdateRoute: typeof ApiResourceDiskUpdateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -217,11 +230,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap/$index.xml': {
-      id: '/sitemap/$index.xml'
-      path: '/sitemap/$index.xml'
-      fullPath: '/sitemap/$index.xml'
-      preLoaderRoute: typeof SitemapIndexDotxmlRouteImport
+    '/sitemap/$index': {
+      id: '/sitemap/$index'
+      path: '/sitemap/$index'
+      fullPath: '/sitemap/$index'
+      preLoaderRoute: typeof SitemapIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resource/$rid': {
@@ -230,6 +243,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/resource/$rid'
       preLoaderRoute: typeof ResourceRidRouteImport
       parentRoute: typeof ResourceRoute
+    }
+    '/api/resource-disk/update': {
+      id: '/api/resource-disk/update'
+      path: '/api/resource-disk/update'
+      fullPath: '/api/resource-disk/update'
+      preLoaderRoute: typeof ApiResourceDiskUpdateRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -255,7 +275,8 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   ResourceRoute: ResourceRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
+  SitemapIndexRoute: SitemapIndexRoute,
+  ApiResourceDiskUpdateRoute: ApiResourceDiskUpdateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

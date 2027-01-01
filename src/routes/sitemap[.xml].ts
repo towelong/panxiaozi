@@ -1,12 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getResourceCount } from "#/db/queries/resource";
 import { env } from "#/env";
+import { getResourceCount } from "#/px/data/resource";
 
 export const Route = createFileRoute("/sitemap.xml")({
 	server: {
 		handlers: {
 			GET: async () => {
-				const totalResources = await getResourceCount();
+				// 数据层不可用时降级为仅静态 sitemap，避免整站 sitemap 500
+				let totalResources = 0;
+				try {
+					totalResources = getResourceCount();
+				} catch {
+					totalResources = 0;
+				}
 				const SITEMAP_SIZE = 30000;
 				const baseUrl = env.BASE_URL.replace(/\/$/, "");
 				const numberOfResourceSitemaps = Math.ceil(
