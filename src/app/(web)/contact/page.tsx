@@ -33,7 +33,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <aside className="px-contact-card">
+        <aside id="wechat" className="px-contact-card">
           <span className="px-cc-label">WECHAT · 公众号</span>
           <WechatQRModal
             src="/wechat.jpg"

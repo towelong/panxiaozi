@@ -7,13 +7,11 @@ export const revalidate = 60;
 
 export default function Home() {
   return (
-    <>
+    <div className="px-wrap">
       <Hero />
-      <div className="px-wrap">
-        <ResourceList />
-        <AboutSection />
-        <FaqSection />
-      </div>
-    </>
+      <ResourceList />
+      <AboutSection />
+      <FaqSection />
+    </div>
   );
 }

@@ -9,6 +9,7 @@ interface SearchResultsProps {
   list: Resource[];
   categories: Category[];
   query?: string;
+  categoryName?: string;
   suggestions?: string[];
 }
 
@@ -42,6 +43,7 @@ export default function SearchResults({
   categories,
   query = "",
   suggestions = [],
+  categoryName,
 }: SearchResultsProps) {
   const categoryMap = new Map(
     categories.map((category) => [category.key, category.name]),
@@ -50,10 +52,13 @@ export default function SearchResults({
   if (list.length === 0) {
     return (
       <div className="px-empty">
-        {/* biome-ignore lint/performance/noImgElement: 空态站标 */}
         <img src={LOGO_SRC} alt="" width={92} height={93} />
         <h3>
-          {query ? `没有找到与「${query}」相关的资源` : "这一页是空的"}
+          {query
+            ? `没有找到与「${query}」相关的资源`
+            : categoryName
+              ? `「${categoryName}」这一栏还是空的`
+              : "这一页是空的"}
         </h3>
         <p>试试更短的关键词，或者换一个门类翻翻。</p>
         {suggestions.length > 0 && (
@@ -86,7 +91,6 @@ export default function SearchResults({
             </span>
             <ResourceCover
               title={result.title}
-              cover={result.cover}
               toneKey={result.categoryKey}
               variant="sm"
             />
@@ -95,7 +99,7 @@ export default function SearchResults({
                 {highlight(result.title, query)}
               </span>
               {result.desc && (
-                <span className="px-r-desc block">
+                <span className="px-r-desc">
                   {highlight(result.desc, query)}
                 </span>
               )}

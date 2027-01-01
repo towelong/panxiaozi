@@ -19,10 +19,7 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   icons: {
-    icon: [
-      { url: "https://pan.xiaozi.cc/logo.webp", type: "image/webp" },
-      { url: "/favicon.ico" },
-    ],
+    icon: [{ url: "/logo.webp", type: "image/webp" }, { url: "/favicon.ico" }],
     apple: "/icons/icon-192x192.png",
   },
   manifest: "/manifest.json",
@@ -67,11 +64,7 @@ export default function RootLayout({
         <meta name="msapplication-tap-highlight" content="no" />
         <meta name="theme-color" content="#F3EDE0" />
 
-        <link
-          rel="icon"
-          type="image/webp"
-          href="https://pan.xiaozi.cc/logo.webp"
-        />
+        <link rel="icon" type="image/webp" href="/logo.webp" />
 
         <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
         <link
@@ -119,10 +112,7 @@ export default function RootLayout({
           sizes="512x512"
           href="/icons/icon-512x512.png"
         />
-        <Script
-          id="microsoft-clarity"
-          strategy="afterInteractive"
-        >
+        <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

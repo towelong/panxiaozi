@@ -1,11 +1,9 @@
+import { SortSelect } from "@/components/search-form";
 import SearchResults from "@/components/search-results";
 import Pagination from "@/components/pagination";
 import SearchForm from "@/components/search-form";
 import { CategoryTabs } from "@/components/category-tabs";
-import {
-  getHotResource,
-  getResourcePageList,
-} from "@/lib/db/queries/resource";
+import { getHotResource, getResourcePageList } from "@/lib/db/queries/resource";
 import type { Metadata } from "next";
 import { getCategoryList } from "@/lib/db/queries/category";
 
@@ -44,27 +42,32 @@ export async function generateMetadata({
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q: string; page: string; category: string }>;
+  searchParams: Promise<{
+    q: string;
+    page: string;
+    category: string;
+    sort?: string;
+  }>;
 }) {
   const param = await searchParams;
   const query = param.q || "";
   const category = param.category || "";
-  const page = Number(param.page) || 1;
+  const page = Math.max(1, Number.parseInt(param.page, 10) || 1);
+  const sort =
+    param.sort === "date"
+      ? "date"
+      : param.sort === "hot" && !query && !category
+        ? "hot"
+        : "relevance";
   const pageSize = 10;
 
   const [data, categories, hotResources] = await Promise.all([
-    getResourcePageList(page, pageSize, query, category),
+    getResourcePageList(page, pageSize, query, category, sort),
     getCategoryList(),
     getHotResource(),
   ]);
 
-  let totalPages = data.total / pageSize;
-  if (data.total > 0) {
-    totalPages = Number.isInteger(totalPages)
-      ? Number.parseInt(`${totalPages}`, 10)
-      : Math.ceil(totalPages);
-  }
-
+  const totalPages = Math.ceil(data.total / pageSize);
   const activeCategory = categories.find((item) => item.key === category);
   const totalText = Number(data.total).toLocaleString("en-US");
   const isFiltered = Boolean(query || activeCategory);
@@ -81,12 +84,18 @@ export default async function SearchPage({
             <>
               {activeCategory.name} <small>· 分类目录</small>
             </>
+          ) : sort === "hot" ? (
+            "本周热门"
           ) : (
             "全部资源"
           )}
         </h1>
         <span className="px-page-meta">
-          {isFiltered ? `共 ${totalText} 条` : "聚合多家网盘 · 每日更新"}
+          {isFiltered
+            ? activeCategory
+              ? `分类 · ${activeCategory.name}`
+              : "全部门类"
+            : "聚合 4 家网盘 · 每日更新"}
         </span>
       </div>
 
@@ -94,6 +103,7 @@ export default async function SearchPage({
 
       <CategoryTabs
         categories={categories}
+        sort={sort}
         activeKey={activeCategory?.key ?? "all"}
         query={query}
       />
@@ -101,11 +111,12 @@ export default async function SearchPage({
       <div className="px-toolbar">
         <span>
           <strong>共 {totalText} 条结果</strong>
-          {totalPages > 0 ? ` · 第 ${page} / ${totalPages} 页` : ""}
         </span>
+        {sort !== "hot" && <SortSelect value={sort} />}
       </div>
 
       <SearchResults
+        categoryName={activeCategory?.name}
         list={data.list}
         categories={categories}
         query={query}

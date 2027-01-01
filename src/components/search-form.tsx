@@ -63,6 +63,8 @@ export default function SearchForm({
 
     // 重新搜索时回到第一页
     params.delete("page");
+    params.delete("category");
+    if (params.get("sort") === "hot") params.delete("sort");
 
     if (path !== "") {
       pathname = path;
@@ -76,9 +78,7 @@ export default function SearchForm({
 
   return (
     <form
-      className={
-        isCompact ? "px-searchbar px-searchbar--sm" : "px-searchbar"
-      }
+      className={isCompact ? "px-searchbar px-searchbar--sm" : "px-searchbar"}
       role="search"
       onSubmit={(event) => {
         event.preventDefault();
@@ -111,12 +111,54 @@ export default function SearchForm({
         }
         aria-label="搜索资源"
         value={searchQuery}
-        onChange={(event) => setSearchQuery(event.target.value)}
+        onChange={(event) => {
+          const value = event.target.value;
+          setSearchQuery(value);
+          if (!value && isCompact && initialQuery) {
+            const params = new URLSearchParams(searchParams.toString());
+            params.delete("q");
+            params.delete("page");
+            router.replace(params.size ? `${pathname}?${params}` : pathname);
+          }
+        }}
       />
       {!isCompact && <kbd className="px-kbd">⌘ K</kbd>}
       <button className="px-btn px-btn-primary" type="submit">
         搜索
       </button>
     </form>
+  );
+}
+
+export function SortSelect({ value }: { value: "relevance" | "date" }) {
+  const router = useRouter();
+  const params = useSafeSearchParams();
+  return (
+    <label className="px-sort">
+      <select
+        aria-label="排序方式"
+        value={value}
+        onChange={(event) => {
+          const next = new URLSearchParams(params.toString());
+          next.set("sort", event.target.value);
+          next.delete("page");
+          router.push(`/resource?${next}`);
+        }}
+      >
+        <option value="relevance">按相关度</option>
+        <option value="date">按更新时间</option>
+      </select>
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </label>
   );
 }

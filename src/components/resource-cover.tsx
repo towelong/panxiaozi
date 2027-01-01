@@ -56,7 +56,7 @@ export const DISK_SOURCES: Record<string, DiskMeta> = {
   },
   迅雷: {
     color: "#1E86E8",
-    mono: "讯",
+    mono: "迅",
     full: "迅雷网盘",
     domain: "pan.xunlei.com",
   },
@@ -95,10 +95,14 @@ export function coverTone(title: string, key?: string | null) {
 }
 
 /** 去掉年份、季数等括号信息，得到适合排进书封的短标题 */
-export function coverTitle(title: string, max = 16) {
+export function coverTitle(title: string, max = 12) {
   const cleaned = title
     .replace(/[（(【[][^）)】\]]*[）)】\]]/g, " ")
     .replace(/[《》]/g, "")
+    .replace(
+      /\s+(?:全\s*\d+\s*集|(?:4K|8K|1080P|720P)\b|电影\s+1080P|电子书\s+EPUB|豆瓣\s*\d).*$/i,
+      "",
+    )
     .replace(/\s+/g, " ")
     .trim();
   const chars = [...(cleaned || title)];
@@ -108,7 +112,7 @@ export function coverTitle(title: string, max = 16) {
 
 interface ResourceCoverProps {
   title: string;
-  cover?: string | null;
+
   /** 参与取色的分类键，保证同分类封面成组协调 */
   toneKey?: string | null;
   /** 书封底部小字，如「电视剧 · 夸克」 */
@@ -120,32 +124,28 @@ interface ResourceCoverProps {
 
 export function ResourceCover({
   title,
-  cover,
   toneKey,
   meta,
   no,
   variant = "card",
 }: ResourceCoverProps) {
-  const tone = coverTone(title, toneKey);
+  const tone =
+    variant === "card" && no
+      ? ([
+          "#1F5B54",
+          "#8F6418",
+          "#1B4FB8",
+          "#6E3A1F",
+          "#9A3B2A",
+          "#39434E",
+          "#2F5E7A",
+          "#B0761E",
+          "#2C62D6",
+          "#2E5637",
+        ][Number(no) - 1] ?? coverTone(title, toneKey))
+      : coverTone(title, toneKey);
   const className =
     variant === "card" ? "px-cover" : `px-cover px-cover--${variant}`;
-
-  if (cover) {
-    return (
-      <div
-        className={`${className} px-cover--img`}
-        style={{ "--c": tone } as CSSProperties}
-      >
-        {/* biome-ignore lint/performance/noImgElement: 封面来自任意 CDN，交由浏览器直出 */}
-        <img
-          src={cover}
-          alt={title}
-          loading="lazy"
-          className="px-cover-img"
-        />
-      </div>
-    );
-  }
 
   return (
     <div className={className} style={{ "--c": tone } as CSSProperties}>

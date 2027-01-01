@@ -6,7 +6,8 @@ const siteName = process.env.SITE_NAME || "盘小子";
 const exploreLinks = [
   { label: "首页", href: "/" },
   { label: "资源列表", href: "/resource" },
-  { label: "联系我们", href: "/contact" },
+  { label: "搜索指南", href: "/#guide" },
+  { label: "关于与收录说明", href: "/#about" },
 ];
 
 const diskLinks = [
@@ -14,7 +15,6 @@ const diskLinks = [
   { label: "百度网盘", href: "https://pan.baidu.com" },
   { label: "阿里云盘", href: "https://www.alipan.com" },
   { label: "迅雷网盘", href: "https://pan.xunlei.com" },
-  { label: "UC网盘", href: "https://drive.uc.cn" },
 ];
 
 export function Footer() {
@@ -36,8 +36,7 @@ export function Footer() {
               编成能翻的目录。
             </div>
             <p>
-              {siteName}
-              是第三方网盘公开分享信息的聚合检索工具。不存储、上传或分发任何文件，请在访问前核对来源、更新时间与链接域名。
+              第三方网盘公开分享信息的聚合检索。不存储、上传或分发任何文件，请在访问前核对来源、更新时间与链接域名。
             </p>
           </div>
 
@@ -73,6 +72,7 @@ export function Footer() {
             <a href="mailto:i@xiaozi.cc?subject=%E5%8F%8D%E9%A6%88%E5%A4%B1%E6%95%88%E5%86%85%E5%AE%B9">
               反馈失效内容
             </a>
+            <Link href="/contact#wechat">微信公众号</Link>
             <a href="mailto:i@xiaozi.cc">i@xiaozi.cc</a>
           </div>
         </div>

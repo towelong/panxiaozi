@@ -1,25 +1,11 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "./ui/dialog";
+import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import dynamic from "next/dynamic";
-import { cn } from "@/lib/utils";
-
-// 动态导入QRCode组件，避免SSR问题
-const QRCode = dynamic(() => import("react-qr-code"), {
-  ssr: false,
-  loading: () => <Loader2 className="h-8 w-8 animate-spin text-primary" />,
-});
-
 interface ClientLinkProps {
+  diskName: string;
   id: number;
   title: string;
   categoryKey: string;
@@ -39,6 +25,7 @@ function getHost(url: string) {
 
 export function ClientLink({
   id,
+  diskName,
   title,
   categoryKey,
   url,
@@ -49,26 +36,9 @@ export function ClientLink({
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [successUrl, setSuccessUrl] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
-
-  // 检测是否为移动端
-  useEffect(() => {
-    const checkMobile = () => {
-      const userAgent = navigator.userAgent;
-      const isMobileDevice =
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-          userAgent,
-        );
-      setIsMobile(isMobileDevice);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
+  const [error, setError] = useState(false);
   const handleClick = async () => {
+    setError(false);
     // 如果已有URL，直接显示
     if (url) {
       setSuccessUrl(url);
@@ -95,12 +65,13 @@ export function ClientLink({
       const data = await response.json();
       const newUrl = data.url;
 
+      if (!response.ok || !newUrl) throw new Error("链接不可用");
       if (newUrl) {
         setSuccessUrl(newUrl);
         setDialogOpen(true);
       }
     } catch (error) {
-      console.error("转存失败:", error);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -112,7 +83,7 @@ export function ClientLink({
     <>
       <button
         type="button"
-        className={cn("px-btn", className)}
+        className={`px-btn ${className ?? ""}`}
         onClick={handleClick}
         disabled={loading}
       >
@@ -126,52 +97,45 @@ export function ClientLink({
         )}
       </button>
 
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="px-dialog sm:max-w-[420px]">
-          <div className="px-dialog-ic">
-            <ArrowUpRight size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
-          <DialogTitle className="px-dialog-title">扫码或继续访问</DialogTitle>
-          <DialogDescription className="px-dialog-desc">
-            该链接由第三方分享者提供，盘小子不存储任何文件。请确认即将访问的域名：
-          </DialogDescription>
-
-          {host && (
+      {error && (
+        <span role="alert" className="px-error">
+          获取失败，请重试
+        </span>
+      )}
+      <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="px-overlay" />
+          <Dialog.Content className="px-dialog">
+            <div className="px-dialog-ic">
+              <ArrowUpRight size={20} strokeWidth={1.8} />
+            </div>
+            <Dialog.Title asChild>
+              <h3 className="px-dialog-title">前往{diskName}</h3>
+            </Dialog.Title>
+            <Dialog.Description>
+              该链接由第三方分享者提供，盘小子不存储任何文件。请确认即将访问的域名：
+            </Dialog.Description>
             <div className="px-domain">
               <span>目标域名</span>
-              <code>{host}</code>
+              <code>{host || "无效地址"}</code>
             </div>
-          )}
-
-          <div className="px-qr-box">
-            <div className="px-qr-img">
-              {successUrl && <QRCode value={successUrl} size={164} />}
+            <div className="px-dialog-actions">
+              <Dialog.Close className="px-btn px-btn-ghost">取消</Dialog.Close>
+              {host && /^https?:\/\//i.test(successUrl) && (
+                <a
+                  className="px-btn px-btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={successUrl}
+                  onClick={() => setDialogOpen(false)}
+                >
+                  继续访问
+                </a>
+              )}
             </div>
-            <small>手机扫码，或在下方直接打开</small>
-          </div>
-
-          <DialogFooter className="px-dialog-actions">
-            <button
-              type="button"
-              className="px-btn px-btn-ghost"
-              onClick={() => setDialogOpen(false)}
-            >
-              关闭
-            </button>
-            {successUrl && (
-              <a
-                href={successUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-btn px-btn-primary"
-                onClick={() => setDialogOpen(false)}
-              >
-                {isMobile ? "打开链接" : "继续访问"}
-              </a>
-            )}
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }

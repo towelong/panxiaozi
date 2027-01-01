@@ -1,8 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useScreen } from "usehooks-ts";
-import { useEffect, useState } from "react";
+
 import { useSafeSearchParams } from "@/hooks/use-safe-search-params";
 
 interface PaginationProps {
@@ -19,13 +18,6 @@ export default function Pagination({
   const searchParams = useSafeSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const screen = useScreen();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   // 为每个页码创建正确的 URL 参数
   const createPageUrl = (pageNum: number) => {
     const params = new URLSearchParams();
@@ -53,25 +45,9 @@ export default function Pagination({
     router.push(createPageUrl(pageNum));
   };
 
-  const getMaxPagesToShow = () => {
-    if (!isMounted || !screen) {
-      return 5;
-    }
-
-    const width = screen?.width || 0;
-
-    if (width < 480) {
-      return 5;
-    }
-    if (width < 768) {
-      return 6;
-    }
-    return 8;
-  };
-
   const getPageNumbers = () => {
     const pages: number[] = [];
-    const maxPagesToShow = getMaxPagesToShow();
+    const maxPagesToShow = 3;
 
     if (totalPages <= maxPagesToShow) {
       for (let i = 1; i <= totalPages; i++) {
@@ -96,8 +72,7 @@ export default function Pagination({
 
   const pageNumbers = getPageNumbers();
   const showEllipsisStart = pageNumbers[0] > 2;
-  const showEllipsisEnd =
-    pageNumbers[pageNumbers.length - 1] < totalPages - 1;
+  const showEllipsisEnd = pageNumbers[pageNumbers.length - 1] < totalPages - 1;
   const isFirst = currentPage <= 1;
   const isLast = currentPage >= totalPages;
 

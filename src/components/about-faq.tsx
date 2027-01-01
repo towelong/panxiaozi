@@ -52,12 +52,12 @@ const faqs = [
 
 export function AboutSection() {
   return (
-    <section className="px-section" aria-labelledby="aboutTitle">
+    <section className="px-section" id="about" aria-labelledby="aboutTitle">
       <div className="px-sec-head">
         <span className="px-sec-no">03</span>
         <h2 id="aboutTitle">关于盘小子</h2>
         <p className="px-sec-desc">一个只做索引的网盘搜索工具</p>
-        <Link className="px-more" href="/contact">
+        <Link className="px-more" href="/#guide">
           收录与处理原则<i>→</i>
         </Link>
       </div>
@@ -82,7 +82,7 @@ export function AboutSection() {
 
 export function FaqSection() {
   return (
-    <section className="px-section" aria-labelledby="faqTitle">
+    <section className="px-section" id="guide" aria-labelledby="faqTitle">
       <div className="px-sec-head">
         <span className="px-sec-no">04</span>
         <h2 id="faqTitle">问与答</h2>

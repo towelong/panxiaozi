@@ -1,7 +1,30 @@
 import Link from "next/link";
 import type { Category } from "@/lib/db/schema";
 
+const order: string[] = [
+  "电视剧",
+  "电影",
+  "电子书",
+  "动漫",
+  "综艺",
+  "短剧",
+  "课程",
+  "音乐",
+  "漫画",
+  "素材",
+  "动画片",
+  "软件",
+  "其他",
+];
+export function catalogOrder(categories: Category[]) {
+  const rank = (name: string) =>
+    order.includes(name) ? order.indexOf(name) : order.length;
+  return categories
+    .filter((c) => c.key !== "all")
+    .sort((a, b) => rank(a.name) - rank(b.name));
+}
 interface CategoryTabsProps {
+  sort?: string;
   categories: Category[];
   activeKey?: string;
   query?: string;
@@ -12,16 +35,15 @@ export function CategoryTabs({
   categories,
   activeKey = "all",
   query = "",
+  sort,
 }: CategoryTabsProps) {
-  const items = [
-    { key: "all", name: "全部" },
-    ...categories.filter((category) => category.key !== "all"),
-  ];
+  const items = [{ key: "all", name: "全部" }, ...catalogOrder(categories)];
 
   return (
     <nav className="px-cat-tabs" aria-label="资源分类">
       {items.map((item) => {
         const params = new URLSearchParams();
+        if (sort === "date") params.set("sort", sort);
         if (query) params.set("q", query);
         if (item.key !== "all") params.set("category", item.key);
         const queryString = params.toString();
